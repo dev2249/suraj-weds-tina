@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shubh Vivah — Aarav &amp; Ananya</title>
+  <title>Shubh Vivah — Suraj &amp; Tina</title>
 
   <!-- Google Fonts: Cormorant Garamond, Pinyon Script, Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -203,7 +203,6 @@
       box-shadow: inset 2px 0 8px rgba(18, 25, 13, 0.7), -6px 0 24px rgba(15, 22, 12, 0.45);
     }
 
-    /* Vertical fluted antique-gold molding edge seen as doors part */
     .palace-door-gold-trim {
       position: absolute;
       top: 0;
@@ -400,14 +399,6 @@
     body.invite-unveiled .delay-2 { transition-delay: 0.35s; }
     body.invite-unveiled .delay-3 { transition-delay: 0.72s; }
     body.invite-unveiled .delay-4 { transition-delay: 1.05s; }
-
-    .hero-arch-frame {
-      position: relative;
-      background: linear-gradient(180deg, rgba(251, 245, 232, 0.86) 0%, rgba(246, 237, 219, 0.72) 100%);
-      border: 1px solid rgba(197, 160, 89, 0.38);
-      border-radius: 190px 190px 26px 26px;
-      box-shadow: 0 12px 36px rgba(74, 93, 63, 0.05);
-    }
 
     .type-cursor::after {
       content: "";
@@ -852,6 +843,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       animation: kenBurnsZoom 14s ease-in-out infinite;
     }
 
@@ -860,11 +852,11 @@
        ============================================================ */
     .gallery-carousel {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding: 12px calc(50% - 130px) 16px;
+      padding: 12px calc(50% - 120px) 16px;
       scrollbar-width: none;
       -ms-overflow-style: none;
       touch-action: pan-x pan-y;
@@ -876,7 +868,7 @@
     }
 
     .gallery-slide {
-      flex: 0 0 260px;
+      flex: 0 0 240px;
       scroll-snap-align: center;
       position: relative;
       transform-style: preserve-3d;
@@ -892,12 +884,12 @@
     }
 
     .gallery-card-frame {
-      width: 260px;
-      height: 184px;
-      border-radius: 18px;
+      width: 240px;
+      height: 320px;
+      border-radius: 22px;
       border: 1.5px solid rgba(197, 160, 89, 0.78);
       background: #FFFDF8;
-      padding: 4px;
+      padding: 5px;
       box-shadow: 0 16px 34px rgba(74, 93, 63, 0.16);
       overflow: hidden;
       position: relative;
@@ -907,7 +899,7 @@
     .gallery-card-inner {
       width: 100%;
       height: 100%;
-      border-radius: 13px;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
       background: #F2E8D5;
@@ -923,7 +915,7 @@
       background: rgba(37, 48, 32, 0.78);
       color: #FFFDF8;
       border: 1px solid rgba(229, 200, 120, 0.85);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       font-size: 13px;
@@ -932,6 +924,27 @@
       opacity: 0;
       transition: opacity 0.22s ease, transform 0.2s ease;
       cursor: pointer;
+    }
+
+    body.admin-edit-mode .gallery-remove-btn {
+      display: flex;
+    }
+
+    body.admin-edit-mode .gallery-slide.is-centered .gallery-remove-btn {
+      opacity: 0.92;
+    }
+
+    /* Hide all creator/edit controls from live guests unless ?edit=1 is in the URL */
+    .admin-only-control {
+      display: none !important;
+    }
+
+    body.admin-edit-mode .admin-only-control {
+      display: flex !important;
+    }
+
+    body.admin-edit-mode label.admin-only-control {
+      display: inline-flex !important;
     }
 
     .gallery-slide.is-centered .gallery-remove-btn {
@@ -1174,114 +1187,114 @@
         <div id="door-left" class="palace-door left">
           <svg viewBox="0 0 215 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full pointer-events-none">
             <g id="embossed-olive-foliage">
-                <!-- Sweeping Upper Botanical Branch -->
-                <path d="M-8,85 C42,112 96,162 156,228" fill="none" stroke="#313E27" stroke-width="4" stroke-linecap="round" />
-                <path d="M-10,83 C40,110 94,160 154,226" fill="none" stroke="#7E926E" stroke-width="2.6" stroke-linecap="round" />
-                <!-- Sculpted Bas-Relief Leaves (Shadow + Highlight + Mid) -->
-                <g transform="translate(36,106) rotate(-26)">
-                  <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="32" ry="12" fill="#546646" />
-                  <path d="M-24,0 Q0,-2 26,0" stroke="#758865" stroke-width="1.2" fill="none" />
-                </g>
-                <g transform="translate(76,144) rotate(24)">
-                  <ellipse cx="2" cy="2" rx="36" ry="14" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="36" ry="14" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="34" ry="13" fill="#526444" />
-                  <path d="M-26,0 Q0,2 28,0" stroke="#758865" stroke-width="1.2" fill="none" />
-                </g>
-                <g transform="translate(116,120) rotate(-42)">
-                  <ellipse cx="2" cy="2" rx="30" ry="11" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="30" ry="11" fill="#829671" />
-                  <ellipse cx="0" cy="0" rx="28" ry="10" fill="#576A48" />
-                </g>
-                <g transform="translate(132,198) rotate(10)">
-                  <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="32" ry="12" fill="#556747" />
-                </g>
-                <g transform="translate(46,184) rotate(48)">
-                  <ellipse cx="2" cy="2" rx="28" ry="11" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="28" ry="11" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="26" ry="10" fill="#4E5F40" />
-                </g>
-
-                <!-- Mid-Panel Diagonal Vine & Blossoms -->
-                <path d="M-12,350 C48,370 112,340 182,292" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
-                <path d="M-14,348 C46,368 110,338 180,290" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
-                <g transform="translate(38,348) rotate(-32)">
-                  <ellipse cx="2" cy="2" rx="38" ry="15" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="38" ry="15" fill="#80946F" />
-                  <ellipse cx="0" cy="0" rx="36" ry="14" fill="#556847" />
-                </g>
-                <g transform="translate(96,356) rotate(22)">
-                  <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="32" ry="12" fill="#516343" />
-                </g>
-                <g transform="translate(148,312) rotate(-18)">
-                  <ellipse cx="2" cy="2" rx="32" ry="12" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="32" ry="12" fill="#839772" />
-                  <ellipse cx="0" cy="0" rx="30" ry="11" fill="#586B49" />
-                </g>
-
-                <!-- Lower Mid Botanical Cluster -->
-                <path d="M188,480 C134,515 74,548 -6,580" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
-                <path d="M186,478 C132,513 72,546 -8,578" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
-                <g transform="translate(152,500) rotate(-30)">
-                  <ellipse cx="2" cy="2" rx="32" ry="12" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="32" ry="12" fill="#7F936E" />
-                  <ellipse cx="0" cy="0" rx="30" ry="11" fill="#546646" />
-                </g>
-                <g transform="translate(94,522) rotate(26)">
-                  <ellipse cx="2" cy="2" rx="38" ry="14" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="38" ry="14" fill="#7D916C" />
-                  <ellipse cx="0" cy="0" rx="36" ry="13" fill="#526444" />
-                </g>
-                <g transform="translate(42,566) rotate(-22)">
-                  <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#829671" />
-                  <ellipse cx="0" cy="0" rx="32" ry="12" fill="#576948" />
-                </g>
-
-                <!-- Lower Sweeping Olive Arch Branch -->
-                <path d="M-10,720 C48,690 112,732 168,815" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
-                <path d="M-12,718 C46,688 110,730 166,813" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
-                <g transform="translate(38,712) rotate(-25)">
-                  <ellipse cx="2" cy="2" rx="36" ry="14" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="36" ry="14" fill="#80946F" />
-                  <ellipse cx="0" cy="0" rx="34" ry="13" fill="#546646" />
-                </g>
-                <g transform="translate(106,740) rotate(32)">
-                  <ellipse cx="2" cy="2" rx="36" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="36" ry="13" fill="#7C906B" />
-                  <ellipse cx="0" cy="0" rx="34" ry="12" fill="#526444" />
-                </g>
-                <g transform="translate(72,806) rotate(-18)">
-                  <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7F936E" />
-                  <ellipse cx="0" cy="0" rx="32" ry="12" fill="#556747" />
-                </g>
-                <g transform="translate(148,808) rotate(52)">
-                  <ellipse cx="2" cy="2" rx="30" ry="11" fill="#2A3621" />
-                  <ellipse cx="-1.5" cy="-1.5" rx="30" ry="11" fill="#819570" />
-                  <ellipse cx="0" cy="0" rx="28" ry="10" fill="#566847" />
-                </g>
-
-                <!-- Carved Olive Blossom Clusters -->
-                <g transform="translate(88,248)">
-                  <circle cx="1.5" cy="1.5" r="9" fill="#2A3621" />
-                  <circle cx="-1" cy="-1" r="9" fill="#7D916C" />
-                  <circle cx="0" cy="0" r="8" fill="#556747" />
-                  <circle cx="0" cy="0" r="3" fill="#768A66" />
-                </g>
-                <g transform="translate(134,628)">
-                  <circle cx="1.5" cy="1.5" r="10" fill="#2A3621" />
-                  <circle cx="-1" cy="-1" r="10" fill="#7E926D" />
-                  <circle cx="0" cy="0" r="9" fill="#546646" />
-                  <circle cx="0" cy="0" r="3.5" fill="#788C68" />
-                </g>
+              <!-- Sweeping Upper Botanical Branch -->
+              <path d="M-8,85 C42,112 96,162 156,228" fill="none" stroke="#313E27" stroke-width="4" stroke-linecap="round" />
+              <path d="M-10,83 C40,110 94,160 154,226" fill="none" stroke="#7E926E" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Sculpted Bas-Relief Leaves (Shadow + Highlight + Mid) -->
+              <g transform="translate(36,106) rotate(-26)">
+                <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="32" ry="12" fill="#546646" />
+                <path d="M-24,0 Q0,-2 26,0" stroke="#758865" stroke-width="1.2" fill="none" />
               </g>
+              <g transform="translate(76,144) rotate(24)">
+                <ellipse cx="2" cy="2" rx="36" ry="14" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="36" ry="14" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="34" ry="13" fill="#526444" />
+                <path d="M-26,0 Q0,2 28,0" stroke="#758865" stroke-width="1.2" fill="none" />
+              </g>
+              <g transform="translate(116,120) rotate(-42)">
+                <ellipse cx="2" cy="2" rx="30" ry="11" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="30" ry="11" fill="#829671" />
+                <ellipse cx="0" cy="0" rx="28" ry="10" fill="#576A48" />
+              </g>
+              <g transform="translate(132,198) rotate(10)">
+                <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="32" ry="12" fill="#556747" />
+              </g>
+              <g transform="translate(46,184) rotate(48)">
+                <ellipse cx="2" cy="2" rx="28" ry="11" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="28" ry="11" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="26" ry="10" fill="#4E5F40" />
+              </g>
+
+              <!-- Mid-Panel Diagonal Vine & Blossoms -->
+              <path d="M-12,350 C48,370 112,340 182,292" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
+              <path d="M-14,348 C46,368 110,338 180,290" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
+              <g transform="translate(38,348) rotate(-32)">
+                <ellipse cx="2" cy="2" rx="38" ry="15" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="38" ry="15" fill="#80946F" />
+                <ellipse cx="0" cy="0" rx="36" ry="14" fill="#556847" />
+              </g>
+              <g transform="translate(96,356) rotate(22)">
+                <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="32" ry="12" fill="#516343" />
+              </g>
+              <g transform="translate(148,312) rotate(-18)">
+                <ellipse cx="2" cy="2" rx="32" ry="12" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="32" ry="12" fill="#839772" />
+                <ellipse cx="0" cy="0" rx="30" ry="11" fill="#586B49" />
+              </g>
+
+              <!-- Lower Mid Botanical Cluster -->
+              <path d="M188,480 C134,515 74,548 -6,580" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
+              <path d="M186,478 C132,513 72,546 -8,578" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
+              <g transform="translate(152,500) rotate(-30)">
+                <ellipse cx="2" cy="2" rx="32" ry="12" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="32" ry="12" fill="#7F936E" />
+                <ellipse cx="0" cy="0" rx="30" ry="11" fill="#546646" />
+              </g>
+              <g transform="translate(94,522) rotate(26)">
+                <ellipse cx="2" cy="2" rx="38" ry="14" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="38" ry="14" fill="#7D916C" />
+                <ellipse cx="0" cy="0" rx="36" ry="13" fill="#526444" />
+              </g>
+              <g transform="translate(42,566) rotate(-22)">
+                <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#829671" />
+                <ellipse cx="0" cy="0" rx="32" ry="12" fill="#576948" />
+              </g>
+
+              <!-- Lower Sweeping Olive Arch Branch -->
+              <path d="M-10,720 C48,690 112,732 168,815" fill="none" stroke="#2D3923" stroke-width="4" stroke-linecap="round" />
+              <path d="M-12,718 C46,688 110,730 166,813" fill="none" stroke="#7B8F6A" stroke-width="2.4" stroke-linecap="round" />
+              <g transform="translate(38,712) rotate(-25)">
+                <ellipse cx="2" cy="2" rx="36" ry="14" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="36" ry="14" fill="#80946F" />
+                <ellipse cx="0" cy="0" rx="34" ry="13" fill="#546646" />
+              </g>
+              <g transform="translate(106,740) rotate(32)">
+                <ellipse cx="2" cy="2" rx="36" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="36" ry="13" fill="#7C906B" />
+                <ellipse cx="0" cy="0" rx="34" ry="12" fill="#526444" />
+              </g>
+              <g transform="translate(72,806) rotate(-18)">
+                <ellipse cx="2" cy="2" rx="34" ry="13" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="34" ry="13" fill="#7F936E" />
+                <ellipse cx="0" cy="0" rx="32" ry="12" fill="#556747" />
+              </g>
+              <g transform="translate(148,808) rotate(52)">
+                <ellipse cx="2" cy="2" rx="30" ry="11" fill="#2A3621" />
+                <ellipse cx="-1.5" cy="-1.5" rx="30" ry="11" fill="#819570" />
+                <ellipse cx="0" cy="0" rx="28" ry="10" fill="#566847" />
+              </g>
+
+              <!-- Carved Olive Blossom Clusters -->
+              <g transform="translate(88,248)">
+                <circle cx="1.5" cy="1.5" r="9" fill="#2A3621" />
+                <circle cx="-1" cy="-1" r="9" fill="#7D916C" />
+                <circle cx="0" cy="0" r="8" fill="#556747" />
+                <circle cx="0" cy="0" r="3" fill="#768A66" />
+              </g>
+              <g transform="translate(134,628)">
+                <circle cx="1.5" cy="1.5" r="10" fill="#2A3621" />
+                <circle cx="-1" cy="-1" r="10" fill="#7E926D" />
+                <circle cx="0" cy="0" r="9" fill="#546646" />
+                <circle cx="0" cy="0" r="3.5" fill="#788C68" />
+              </g>
+            </g>
           </svg>
           <div class="palace-door-gold-trim"></div>
         </div>
@@ -1358,10 +1371,10 @@
                 font-size="14"
                 letter-spacing="2.8"
               >
-                A·A
+                S·T
               </text>
 
-              <!-- TAP TO OPEN Headline (Matches Video Center Seal) -->
+              <!-- TAP TO OPEN Headline -->
               <text
                 x="90"
                 y="126"
@@ -1404,13 +1417,13 @@
     </div>
   </section>
 
-  <!-- Always-Visible Top-Left Customize Button -->
+  <!-- Always-Visible Top-Left Customize Button (Hidden on Live Site; open with ?edit=1) -->
   <button
     id="open-customize-btn"
     type="button"
     style="z-index: 9600;"
     aria-label="Customize Wedding Invitation"
-    class="fixed top-4 left-4 w-12 h-12 rounded-full bg-[#FFFDF8]/95 backdrop-blur-sm border-2 border-[#C5A059] text-[#4A5D3F] shadow-xl flex items-center justify-center active:scale-95 transition"
+    class="admin-only-control fixed top-4 left-4 w-12 h-12 rounded-full bg-[#FFFDF8]/95 backdrop-blur-sm border-2 border-[#C5A059] text-[#4A5D3F] shadow-xl items-center justify-center active:scale-95 transition"
     title="Customize Names, Dates & Photos"
   >
     <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1455,7 +1468,7 @@
          SECTION 1 — OPENING HERO & TIED-BACK CURTAIN ARCH GARDEN
          ============================================================ -->
     <section id="section-hero" class="relative z-10 pb-6 text-center overflow-hidden bg-gradient-to-b from-[#FAF4E6] via-[#F7EEDD] to-[#FAF6EE]">
-      <!-- Permanent Tied-Back Silk Corner Swags & Valance (Matches Settled Intro Curtains 1:1) -->
+      <!-- Permanent Tied-Back Silk Corner Swags & Valance -->
       <div class="pointer-events-none select-none relative z-20">
         <svg id="hero-curtains-svg" viewBox="0 0 430 300" class="w-full h-auto block">
           <defs>
@@ -1494,7 +1507,7 @@
           <path d="M126,0 Q215,72 304,0" fill="none" stroke="#C5A059" stroke-width="0.9" opacity="0.7" />
           <path d="M156,0 Q215,50 274,0" fill="none" stroke="#85641E" stroke-width="0.8" stroke-dasharray="2.5 2.5" opacity="0.65" />
 
-          <!-- Left & Right Tied-Back Silk Swag Groups (Populated Identically to Settled Intro State p=1) -->
+          <!-- Left & Right Tied-Back Silk Swag Groups -->
           <g id="hero-curtain-left-group"></g>
           <g id="hero-curtain-right-group"></g>
 
@@ -1514,7 +1527,6 @@
       <!-- Centered Hero Invitation Copy Framed Between Curtains & Garden Fountain -->
       <div class="px-8 -mt-52 relative z-10">
         <div class="px-4 pt-4 pb-4 text-center">
-          <!-- Tiny Heart & Sacred Motif (Matches Video Hero Crest) -->
           <div class="hero-stagger delay-1 flex flex-col items-center justify-center mb-2.5">
             <svg class="w-4 h-4 text-[#2C3724] mb-1.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -1528,11 +1540,11 @@
           <div class="hero-stagger delay-2 mt-2">
             <div class="min-h-[58px] flex items-center justify-center">
               <h2 id="typed-groom-el" class="font-script text-[54px] leading-none text-[#253020]">
-                Aarav
+                Suraj
               </h2>
             </div>
             <p id="groom-parents-el" class="font-serif-royal italic text-[14.5px] text-[#55634D] mt-1">
-              Son of Mr. Rajesh Sharma &amp; Mrs. Sunita Sharma
+              Son of Shri Shankar Lal Mali &amp; Smt. Sugna Mali
             </p>
           </div>
 
@@ -1547,11 +1559,11 @@
           <div class="hero-stagger delay-3">
             <div class="min-h-[58px] flex items-center justify-center">
               <h2 id="typed-bride-el" class="font-script text-[54px] leading-none text-[#253020]">
-                Ananya
+                Tina
               </h2>
             </div>
             <p id="bride-parents-el" class="font-serif-royal italic text-[14.5px] text-[#55634D] mt-1">
-              Daughter of Mr. Vikram Verma &amp; Mrs. Meera Verma
+              Daughter of Shri Pushkar Ji Mali &amp; Smt. Leela Mali
             </p>
           </div>
 
@@ -1590,11 +1602,9 @@
             </radialGradient>
           </defs>
 
-          <!-- Warm Stone Courtyard Ground -->
           <ellipse cx="215" cy="178" rx="220" ry="20" fill="#E8DCC6" />
           <path d="M0,175 Q215,155 430,175 V198 H0 Z" fill="#EFE4CE" />
 
-          <!-- Left & Right Layered Cypress Trees & Palace Foliage -->
           <path d="M18,176 C8,118 16,52 34,14 C50,52 56,118 46,176 Z" fill="#3B4D2F" />
           <path d="M52,176 C44,132 50,80 64,48 C76,80 82,132 72,176 Z" fill="#516442" />
           <path d="M84,176 C78,148 82,118 92,98 C100,118 104,148 98,176 Z" fill="#697B5C" />
@@ -1603,7 +1613,6 @@
           <path d="M378,176 C386,132 380,80 366,48 C354,80 348,132 358,176 Z" fill="#516442" />
           <path d="M346,176 C352,148 348,118 338,98 C330,118 326,148 332,176 Z" fill="#697B5C" />
 
-          <!-- Tiered Carved Stone Courtyard Fountain -->
           <ellipse cx="215" cy="166" rx="92" ry="16" fill="url(#limestoneStone)" stroke="#B89652" stroke-width="1.5" />
           <ellipse class="fountain-ring" cx="215" cy="163" rx="78" ry="11" fill="url(#courtyardWater)" />
           <ellipse cx="215" cy="163" rx="56" ry="7" fill="none" stroke="#FFFDF8" stroke-width="0.9" opacity="0.7" />
@@ -1613,13 +1622,11 @@
           <rect x="210" y="96" width="10" height="24" rx="3" fill="url(#limestoneStone)" stroke="#B89652" stroke-width="1.1" />
           <ellipse cx="215" cy="96" rx="18" ry="4.5" fill="#FFFDF8" stroke="#B89652" stroke-width="1.1" />
 
-          <!-- Cascading Fountain Water Streams -->
           <path class="fountain-arc" d="M215,93 Q186,84 176,118" fill="none" stroke="#9AC6BE" stroke-width="1.6" />
           <path class="fountain-arc" d="M215,93 Q244,84 254,118" fill="none" stroke="#9AC6BE" stroke-width="1.6" />
           <path class="fountain-arc" d="M174,124 Q146,128 138,161" fill="none" stroke="#9AC6BE" stroke-width="1.5" />
           <path class="fountain-arc" d="M256,124 Q284,128 292,161" fill="none" stroke="#9AC6BE" stroke-width="1.5" />
 
-          <!-- Lush Rose Bushes & Foliage Framing Foreground Left & Right -->
           <g fill="#4E603F">
             <circle cx="24" cy="170" r="22" /><circle cx="54" cy="176" r="20" /><circle cx="86" cy="178" r="16" /><circle cx="114" cy="180" r="12" />
             <circle cx="406" cy="170" r="22" /><circle cx="376" cy="176" r="20" /><circle cx="344" cy="178" r="16" /><circle cx="316" cy="180" r="12" />
@@ -1629,7 +1636,6 @@
             <circle cx="392" cy="160" r="14" /><circle cx="358" cy="168" r="13" />
           </g>
 
-          <!-- Multi-Petal Blush & Cream Garden Roses -->
           <g stroke="#B86B7D" stroke-width="0.6">
             <circle cx="26" cy="162" r="10.5" fill="url(#roseBlush)" />
             <circle cx="48" cy="172" r="9.5" fill="url(#roseCream)" />
@@ -1646,7 +1652,6 @@
             <circle cx="414" cy="180" r="8.5" fill="url(#roseCream)" />
           </g>
 
-          <!-- Floating Golden Garden Motes -->
           <g fill="#D8B25C">
             <circle class="gold-mote" cx="148" cy="78" r="1.9" style="animation-delay:0s;" />
             <circle class="gold-mote" cx="282" cy="72" r="2.1" style="animation-delay:1.5s;" />
@@ -1666,7 +1671,7 @@
     </section>
 
     <!-- ============================================================
-         SECTION 2 — SAVE THE DATE (PULL SCROLL + GLITTER HEART + COUNTDOWN)
+         SECTION 2 — SAVE THE DATE + COUPLE PHOTO GALLERY + COUNTDOWN
          ============================================================ -->
     <section id="section-save-date" class="scroll-block relative z-10 px-5 py-7 text-center">
       <div id="confetti-layer"></div>
@@ -1687,21 +1692,18 @@
         <div class="gold-scroll-rod"></div>
 
         <div class="scroll-parchment-canvas" id="scroll-parchment-canvas">
-          <!-- Collapsed Hint -->
           <div id="scroll-collapsed-banner" class="h-[58px] flex items-center justify-center px-4">
             <span class="font-caps text-[10.5px] text-[#4A5D3F] font-medium">
               ↓ Pull Tassel to Unroll Scroll ↓
             </span>
           </div>
 
-          <!-- Unrolled Area Containing 100% Edge-to-Edge Glitter Scratch Heart -->
           <div class="pt-4 pb-3 px-3 flex flex-col items-center justify-center">
             <p id="heart-scratch-hint" class="font-caps text-[9.5px] text-[#4A5D3F] mb-2">
               Scratch the glitter heart to unveil the date
             </p>
 
             <div class="heart-scratch-stage" id="heart-scratch-stage">
-              <!-- Revealed Wedding Date Plate Underneath (Blurred at 8px Until Scratched) -->
               <div class="heart-under-plate">
                 <svg viewBox="0 0 240 220" class="absolute inset-0 w-full h-full pointer-events-none">
                   <path
@@ -1713,24 +1715,22 @@
                 </svg>
                 <div class="heart-reveal-content -mt-2">
                   <p id="reveal-weekday" class="font-caps text-[10px] text-[#4A5D3F] font-semibold tracking-[0.18em]">
-                    SATURDAY
+                    SUNDAY
                   </p>
                   <div id="reveal-day-num" class="font-serif-royal text-[46px] font-bold leading-none text-[#253020] my-0.5">
-                    12
+                    06
                   </div>
                   <p id="reveal-month-year" class="font-serif-royal text-[16px] font-semibold text-[#4A5D3F]">
                     December 2026
                   </p>
-                  <p id="reveal-pheras-detail" class="font-ui text-[11px] font-medium text-[#85641E] mt-1">
-                    Pheras · 7:30 PM
+                  <p id="reveal-pheras-detail" class="font-ui text-[10.5px] font-medium text-[#85641E] mt-1">
+                    Panigrahan Sanskar · 8:15 AM
                   </p>
                 </div>
               </div>
 
-              <!-- 100% Edge-to-Edge Sage-Olive & Champagne Glitter Foil Canvas -->
               <canvas id="scratch-canvas" width="240" height="220"></canvas>
 
-              <!-- Crisp Antique Gold Heart Rim Overlay -->
               <svg viewBox="0 0 240 220" class="heart-gold-outline-overlay" aria-hidden="true">
                 <path
                   d="M 120,213.4 C 120,213.4 2.4,143 2.4,68.2 C 2.4,24.2 40.8,2.2 79.2,2.2 C 100.8,2.2 112.8,13.2 120,28.6 C 127.2,13.2 139.2,2.2 160.8,2.2 C 199.2,2.2 237.6,24.2 237.6,68.2 C 237.6,143 120,213.4 120,213.4 Z"
@@ -1745,7 +1745,7 @@
 
         <div class="gold-scroll-rod" id="scrollRodBottom"></div>
 
-        <!-- Draggable Golden Silk Tassel (Requires >= 60px Downward Drag) -->
+        <!-- Draggable Golden Silk Tassel -->
         <div
           id="tassel-pull-target"
           class="tassel-pull-target"
@@ -1778,7 +1778,7 @@
         </div>
       </div>
 
-      <!-- Add to Calendar (Google Calendar + .ICS Download, Matches Video Position) -->
+      <!-- Add to Calendar -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
         <a
           id="google-calendar-btn"
@@ -1806,7 +1806,7 @@
         </button>
       </div>
 
-      <!-- Delicate Ornamental Heart Divider (Matches Video Frame 00:17) -->
+      <!-- Delicate Ornamental Heart Divider -->
       <div class="flex items-center justify-center gap-3 my-6 px-6" aria-hidden="true">
         <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C5A059]/60 to-[#C5A059]"></span>
         <svg class="w-3.5 h-3.5 text-[#55634D]" viewBox="0 0 24 24" fill="currentColor">
@@ -1816,12 +1816,13 @@
       </div>
 
       <!-- ============================================================
-           VIDEO-MATCHED PHOTO GALLERY CAROUSEL & "+ ADD PHOTO" SECTION
+           DEDICATED PHOTO GALLERY CAROUSEL & "+ ADD PHOTO" SECTION
            ============================================================ -->
       <div id="section-photo-gallery" class="-mx-5 py-1">
-        <div class="gallery-carousel" id="gallery-carousel" aria-label="Wedding Moments Photo Gallery"></div>
+        <p class="font-caps text-[10px] text-[#697B5C] mb-1">Suraj &amp; Tina · Couple Portraits</p>
+        <div class="gallery-carousel" id="gallery-carousel" aria-label="Couple Moments Photo Gallery"></div>
 
-        <!-- Carousel Controls: < • • • • > + Inline Add Photo Button -->
+        <!-- Carousel Controls: < • • • > + Inline Add Photo Button -->
         <div class="flex items-center justify-center gap-2 px-5 mt-1">
           <button
             id="gallery-prev-btn"
@@ -1848,11 +1849,11 @@
           </button>
         </div>
 
-        <div class="mt-3.5 flex items-center justify-center gap-2 px-5">
+        <div class="admin-only-control mt-3.5 items-center justify-center gap-2 px-5">
           <label
             for="gallery-add-input"
             class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 rounded-full bg-[#FFFDF8] hover:bg-[#EFE6D4] active:scale-95 text-[#4A5D3F] border border-[#C5A059] font-caps text-[10px] font-semibold shadow-sm cursor-pointer transition"
-            title="Upload your own photos into this gallery"
+            title="Select photo1.jpg, photo2.jpg, photo3.jpg or any gallery photos"
           >
             <svg class="w-3.5 h-3.5 text-[#85641E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="3" />
@@ -1865,7 +1866,7 @@
         </div>
       </div>
 
-      <!-- Counting Down to Forever (Directly Below Photo Carousel, Matches Video 00:18) -->
+      <!-- Counting Down to Forever -->
       <p class="font-script text-[32px] text-[#4A5D3F] mt-7 mb-2 leading-tight">
         Counting Down to Forever
       </p>
@@ -1890,7 +1891,7 @@
     </section>
 
     <!-- ============================================================
-         SECTION 3 — WEDDING FESTIVITIES (SWIPEABLE CARD CAROUSEL)
+         SECTION 3 — WEDDING FESTIVITIES (6 RITUALS · PINK HALDI)
          ============================================================ -->
     <section id="section-festivities" class="scroll-block fly-from-left relative z-10 py-7">
       <div class="px-5 text-center mb-3">
@@ -1909,7 +1910,7 @@
     </section>
 
     <!-- ============================================================
-         SECTION 4 — OUR STORY (SWIPEABLE ARCH PHOTO FRAMES)
+         SECTION 4 — OUR STORY (SEPARATE ARCH FRAMES · 6 MAY, 10 MAY, 16 NOV)
          ============================================================ -->
     <section id="section-our-story" class="scroll-block fly-from-right relative z-10 py-7">
       <div class="px-5 text-center mb-4">
@@ -1926,33 +1927,48 @@
         <article class="story-card is-centered">
           <div class="story-arch-frame">
             <div class="story-arch-inner bg-[#F2E8D5]">
-              <img id="story-photo-0" class="ken-burns-img" alt="First coffee and endless talks in Jaipur" src="" />
+              <img
+                id="story-photo-0"
+                class="ken-burns-img"
+                alt="First Coffee · 6 May"
+                src=""
+              />
             </div>
           </div>
-          <p id="story-caption-0" class="font-script text-[26px] text-[#4A5D3F] mt-3 px-2 leading-snug">
-            First coffee &amp; endless talks · Jaipur · 2022
+          <p id="story-caption-0" class="font-script text-[28px] text-[#4A5D3F] mt-3 px-2 leading-snug">
+            First Coffee · 6 May
           </p>
         </article>
 
         <article class="story-card">
           <div class="story-arch-frame">
             <div class="story-arch-inner bg-[#F2E8D5]">
-              <img id="story-photo-1" class="ken-burns-img" alt="Sunset walk by Lake Pichola in Udaipur" src="" />
+              <img
+                id="story-photo-1"
+                class="ken-burns-img"
+                alt="First Long Drive · 10 May"
+                src=""
+              />
             </div>
           </div>
-          <p id="story-caption-1" class="font-script text-[26px] text-[#4A5D3F] mt-3 px-2 leading-snug">
-            Sunset walk by the lake · Udaipur · 2024
+          <p id="story-caption-1" class="font-script text-[28px] text-[#4A5D3F] mt-3 px-2 leading-snug">
+            First Long Drive · 10 May
           </p>
         </article>
 
         <article class="story-card">
           <div class="story-arch-frame">
             <div class="story-arch-inner bg-[#F2E8D5]">
-              <img id="story-photo-2" class="ken-burns-img" alt="She said yes under the stars in Jodhpur" src="" />
+              <img
+                id="story-photo-2"
+                class="ken-burns-img"
+                alt="Engagement · 16 Nov"
+                src=""
+              />
             </div>
           </div>
-          <p id="story-caption-2" class="font-script text-[26px] text-[#4A5D3F] mt-3 px-2 leading-snug">
-            She said yes under the stars · Jodhpur · 2025
+          <p id="story-caption-2" class="font-script text-[28px] text-[#4A5D3F] mt-3 px-2 leading-snug">
+            Engagement · 16 Nov
           </p>
         </article>
       </div>
@@ -1971,7 +1987,7 @@
     </section>
 
     <!-- ============================================================
-         SECTION 5 — GRAND RECEPTION FEATURE CARD
+         SECTION 5 — GRAND RECEPTION FEATURE CARD (06 DEC · 5:00 PM)
          ============================================================ -->
     <section id="section-reception" class="scroll-block relative z-10 px-5 py-7">
       <div class="tilt-3d-card rounded-3xl bg-gradient-to-br from-[#697B5C] via-[#4A5D3F] to-[#2B3723] p-2.5 shadow-2xl">
@@ -2001,19 +2017,19 @@
             </div>
 
             <p id="reception-date-el" class="font-serif-royal text-xl font-semibold text-[#FFFDF8]">
-              Saturday, 12 December 2026
+              Sunday, 6 December 2026
             </p>
             <p id="reception-time-el" class="font-ui text-xs text-[#DCE6D3] tracking-wider uppercase mt-1">
-              7:30 PM onwards
+              5:00 PM onwards
             </p>
             <p id="reception-venue-el" class="font-serif-royal italic text-base text-[#F8E5A8] mt-3">
-              The Grand Darbar Hall, The Oberoi Udaivilas
+              Sukhwal Bhawan, Sanjay Colony, Bhilwara, Rajasthan 311001
             </p>
 
             <div class="mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#E5C878]/85 bg-[#253020]/65">
               <span class="w-2 h-2 rounded-full bg-[#E5C878]"></span>
               <span id="reception-dress-el" class="font-caps text-[10px] text-[#F8E5A8]">
-                Black tie &amp; sarees
+                Festive &amp; Traditional
               </span>
             </div>
           </div>
@@ -2022,10 +2038,10 @@
     </section>
 
     <!-- ============================================================
-         SECTION 6 — HOW TO REACH (STRICTLY AFTER GRAND RECEPTION)
+         SECTION 6 — HOW TO REACH (SUKHWAL BHAWAN, BHILWARA)
          ============================================================ -->
     <section id="section-how-to-reach" class="scroll-block fly-from-left relative z-10 px-5 py-7 text-center">
-      <p class="font-caps text-[10.5px] text-[#697B5C] mb-1">Destination</p>
+      <p class="font-caps text-[10.5px] text-[#697B5C] mb-1">Destination · Bhilwara</p>
       <div class="echo-heading-wrap">
         <span class="ghost-echo-title" aria-hidden="true">How to Reach</span>
         <h3 class="font-serif-royal text-3xl font-semibold text-[#4A5D3F] relative z-10">
@@ -2063,7 +2079,7 @@
           />
           <circle cx="52" cy="146" r="6" fill="#FFFDF8" stroke="#4A5D3F" stroke-width="2.2" />
           <text x="52" y="166" text-anchor="middle" fill="#55634D" font-family="'Jost', sans-serif" font-size="8" letter-spacing="1.2">
-            ARRIVAL HUB
+            BHILWARA
           </text>
           <circle cx="258" cy="82" r="14" fill="rgba(197,160,89,0.4)" class="pin-pulse-ring" />
           <path d="M258 48 C247 48, 239 56, 239 66 C239 78, 258 92, 258 92 C258 92, 277 78, 277 66 C277 56, 269 48, 258 48 Z" fill="#4A5D3F" stroke="#E5C878" stroke-width="1.8" />
@@ -2077,16 +2093,16 @@
 
         <div class="p-5 bg-[#FFFDF8] border-t border-[#C5A059]/35">
           <h4 id="venue-name-el" class="font-serif-royal text-2xl font-bold text-[#4A5D3F]">
-            The Oberoi Udaivilas
+            Sukhwal Bhawan
           </h4>
           <p id="venue-address-el" class="font-ui text-xs leading-relaxed text-[#55634D] mt-1">
-            Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001
+            Sukhwal Bhawan, Sanjay Colony, Bhilwara, Rajasthan 311001
           </p>
 
           <div class="grid grid-cols-2 gap-3 mt-5">
             <a
               id="get-directions-btn"
-              href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur"
+              href="https://maps.google.com/?q=Sukhwal+Bhawan,+Sanjay+Colony,+Bhilwara,+Rajasthan+311001"
               target="_blank"
               rel="noopener noreferrer"
               class="min-h-[48px] px-3 rounded-xl bg-[#4A5D3F] hover:bg-[#566B4A] active:scale-95 text-[#FAF6EE] border border-[#C5A059] font-caps text-[10px] font-medium flex items-center justify-center gap-1.5 shadow transition"
@@ -2236,10 +2252,10 @@
       </div>
 
       <p id="closing-families-el" class="font-script text-[38px] leading-snug text-[#4A5D3F]">
-        With love, the Sharma &amp; Verma families
+        With love, the Mali family
       </p>
       <p id="closing-hashtag-el" class="font-caps text-[9px] text-[#697B5C] mt-3">
-        #AaravKiAnanya · Shubh Vivah
+        #SurajKiTina · Shubh Vivah
       </p>
     </footer>
   </main>
@@ -2260,6 +2276,26 @@
       </div>
 
       <form id="customize-form" class="p-5 overflow-y-auto space-y-3.5 font-ui text-xs">
+        <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-[#C5A059]/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#4A5D3F]">Couple Photo Gallery (IMG_0126, IMG_0143, IMG_0128)</span>
+            <span id="modal-gallery-count" class="text-[11px] text-[#697B5C]">3 photos</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="min-h-[44px] rounded-xl bg-white border border-dashed border-[#C5A059] flex items-center justify-center text-[11px] font-medium text-[#4A5D3F] cursor-pointer">
+              + Select Couple Photos
+              <input id="modal-gallery-upload" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <button
+              type="button"
+              id="modal-gallery-reset"
+              class="min-h-[44px] rounded-xl bg-white border border-[#C5A059]/60 text-[11px] font-medium text-[#697B5C]"
+            >
+              Restore Default Photos
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="inp-groom-name" class="block font-semibold text-[#4A5D3F] mb-1">Groom Name</label>
@@ -2295,7 +2331,7 @@
         <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label for="inp-monogram" class="block font-semibold text-[#4A5D3F] mb-1">Monogram</label>
-            <input id="inp-monogram" type="text" maxlength="5" placeholder="A·A" class="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
+            <input id="inp-monogram" type="text" maxlength="5" placeholder="S·T" class="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
           </div>
           <div>
             <label for="inp-date" class="block font-semibold text-[#4A5D3F] mb-1">Wedding Date</label>
@@ -2334,12 +2370,12 @@
         </div>
 
         <div>
-          <label for="inp-whatsapp-phone" class="block font-semibold text-[#4A5D3F] mb-1">WhatsApp RSVP Phone (Optional, with Country Code)</label>
-          <input id="inp-whatsapp-phone" type="tel" placeholder="e.g. 919876543210" class="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
+          <label for="inp-whatsapp-phone" class="block font-semibold text-[#4A5D3F] mb-1">WhatsApp RSVP Phone (with Country Code)</label>
+          <input id="inp-whatsapp-phone" type="tel" placeholder="919413666296" class="w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
         </div>
 
         <div class="space-y-2">
-          <label for="inp-story-cap-0" class="block font-semibold text-[#4A5D3F]">Our Story Captions (Caption · Place · Year)</label>
+          <label for="inp-story-cap-0" class="block font-semibold text-[#4A5D3F]">Our Story Captions</label>
           <input id="inp-story-cap-0" type="text" aria-label="Our Story caption 1" class="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
           <input id="inp-story-cap-1" type="text" aria-label="Our Story caption 2" class="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
           <input id="inp-story-cap-2" type="text" aria-label="Our Story caption 3" class="w-full min-h-[40px] px-3 rounded-xl bg-white border border-[#C5A059]/60" />
@@ -2349,37 +2385,17 @@
           <span class="block font-semibold text-[#4A5D3F] mb-1">Upload Custom "Our Story" Photos</span>
           <div class="grid grid-cols-3 gap-2">
             <label class="min-h-[44px] rounded-xl bg-white border border-dashed border-[#C5A059] flex items-center justify-center text-[11px] text-[#4A5D3F] cursor-pointer">
-              Photo 1
+              Story 1
               <input type="file" accept="image/*" data-slot="0" class="hidden custom-story-upload" />
             </label>
             <label class="min-h-[44px] rounded-xl bg-white border border-dashed border-[#C5A059] flex items-center justify-center text-[11px] text-[#4A5D3F] cursor-pointer">
-              Photo 2
+              Story 2
               <input type="file" accept="image/*" data-slot="1" class="hidden custom-story-upload" />
             </label>
             <label class="min-h-[44px] rounded-xl bg-white border border-dashed border-[#C5A059] flex items-center justify-center text-[11px] text-[#4A5D3F] cursor-pointer">
-              Photo 3
+              Story 3
               <input type="file" accept="image/*" data-slot="2" class="hidden custom-story-upload" />
             </label>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-semibold text-[#4A5D3F]">Photo Gallery Carousel</span>
-            <span id="modal-gallery-count" class="text-[11px] text-[#697B5C]">4 photos</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="min-h-[44px] rounded-xl bg-white border border-dashed border-[#C5A059] flex items-center justify-center text-[11px] font-medium text-[#4A5D3F] cursor-pointer">
-              + Add Gallery Photos
-              <input id="modal-gallery-upload" type="file" accept="image/*" multiple class="hidden" />
-            </label>
-            <button
-              type="button"
-              id="modal-gallery-reset"
-              class="min-h-[44px] rounded-xl bg-white border border-[#C5A059]/60 text-[11px] font-medium text-[#697B5C]"
-            >
-              Restore Default Photos
-            </button>
           </div>
         </div>
 
@@ -2421,14 +2437,14 @@
       >
         ✕
       </button>
-      <div class="rounded-2xl overflow-hidden bg-[#F2E8D5] aspect-[4/3]">
-        <img id="lightbox-img" src="" alt="Selected wedding moment" class="w-full h-full object-cover" />
+      <div class="rounded-2xl overflow-hidden bg-[#F2E8D5] aspect-[3/4]">
+        <img id="lightbox-img" src="" alt="Selected wedding moment" class="w-full h-full object-cover object-top" />
       </div>
       <div class="flex items-center justify-between pt-2.5 px-2 pb-1">
         <button id="lightbox-prev-btn" type="button" aria-label="Previous gallery photo" class="min-w-[44px] min-h-[38px] rounded-full bg-[#FAF6EE] border border-[#C5A059]/70 text-[#4A5D3F] font-semibold text-sm">
           ‹
         </button>
-        <span id="lightbox-counter" class="font-caps text-[10px] text-[#55634D]">1 / 4</span>
+        <span id="lightbox-counter" class="font-caps text-[10px] text-[#55634D]">1 / 3</span>
         <button id="lightbox-next-btn" type="button" aria-label="Next gallery photo" class="min-w-[44px] min-h-[38px] rounded-full bg-[#FAF6EE] border border-[#C5A059]/70 text-[#4A5D3F] font-semibold text-sm">
           ›
         </button>
@@ -2441,15 +2457,23 @@
     Updated!
   </div>
 
+  <!-- Soft Background Wedding Song (Place song.mp3 beside index.html on GitHub, or upload custom MP3 in Customize drawer) -->
+  <audio id="bg-wedding-audio" src="song.mp3" loop preload="auto"></audio>
+
   <script>
     (function () {
       "use strict";
 
       /* ============================================================
-         0. CORE STATE, BESPOKE STORY ARTWORKS & SAFE HELPERS
+         0. CORE STATE, REAL COUPLE PHOTOS & SAFE HELPERS
          ============================================================ */
-      const STORAGE_KEY = "olive_gold_wedding_v4";
+      const STORAGE_KEY = "olive_gold_wedding_suraj_tina_v6";
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isAdminEditMode = new URLSearchParams(window.location.search).get("edit") === "1";
+
+      if (isAdminEditMode) {
+        document.body.classList.add("admin-edit-mode");
+      }
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -2475,7 +2499,7 @@
             <path d="M136 236 q-4 -8 2 -14 q6 -6 0 -14" fill="none" stroke="#C5A059" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M184 236 q-4 -8 2 -14 q6 -6 0 -14" fill="none" stroke="#C5A059" stroke-width="1.8" stroke-linecap="round"/>
             <path d="M40 145 Q160 190 280 145" fill="none" stroke="#C5A059" stroke-width="3" stroke-dasharray="5 5"/>
-            <text x="160" y="362" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="16">Pink City Conversations</text>
+            <text x="160" y="362" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="16">First Coffee · 6 May</text>
           </svg>`,
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400">
             <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FAF6EE"/><stop offset="55%" stop-color="#FCE8D5"/><stop offset="100%" stop-color="#D7E4CE"/></linearGradient></defs>
@@ -2490,7 +2514,7 @@
             <path d="M132 332 C132 298, 160 298, 160 332 Z" fill="#4A5D3F"/>
             <circle cx="174" cy="280" r="9.5" fill="#697B5C"/>
             <path d="M159 332 C161 300, 189 300, 191 332 Z" fill="#697B5C"/>
-            <text x="160" y="366" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="16">Golden Hour by Lake Pichola</text>
+            <text x="160" y="366" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="16">First Long Drive · 10 May</text>
           </svg>`,
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400">
             <defs><linearGradient id="night2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#25331E"/><stop offset="65%" stop-color="#4A5D3F"/><stop offset="100%" stop-color="#697B5C"/></linearGradient></defs>
@@ -2501,120 +2525,60 @@
             <polygon points="160,136 182,156 160,174 138,156" fill="#FFFDF8" stroke="#E5C878" stroke-width="2"/>
             <line x1="138" y1="156" x2="182" y2="156" stroke="#C5A059" stroke-width="1.2"/>
             <line x1="160" y1="136" x2="160" y2="174" stroke="#C5A059" stroke-width="1.2"/>
-            <text x="160" y="346" text-anchor="middle" fill="#F8E5A8" font-family="Georgia, serif" font-style="italic" font-size="16">Forever Begins · Blue City</text>
+            <text x="160" y="346" text-anchor="middle" fill="#F8E5A8" font-family="Georgia, serif" font-style="italic" font-size="16">Engagement · 16 Nov</text>
           </svg>`
         ];
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgs[variant]);
       }
 
-      function buildGalleryArtwork(variant) {
-        const svgs = [
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
-            <defs>
-              <linearGradient id="gBg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF3E5"/><stop offset="100%" stop-color="#DFCFAF"/></linearGradient>
-              <radialGradient id="gGlow0" cx="50%" cy="42%" r="48%"><stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="400" height="280" fill="url(#gBg0)"/>
-            <rect width="400" height="280" fill="url(#gGlow0)"/>
-            <path d="M55 280 V120 Q200 30 345 120 V280" fill="none" stroke="#C5A059" stroke-width="2.5" opacity="0.7"/>
-            <path d="M75 280 V135 Q200 55 325 135 V280" fill="#FFFDF8" opacity="0.5"/>
-            <g fill="#566B4A" opacity="0.78">
-              <ellipse cx="135" cy="95" rx="22" ry="11" transform="rotate(-25 135 95)"/>
-              <ellipse cx="265" cy="95" rx="22" ry="11" transform="rotate(25 265 95)"/>
-              <ellipse cx="165" cy="76" rx="18" ry="9" transform="rotate(-10 165 76)"/>
-              <ellipse cx="235" cy="76" rx="18" ry="9" transform="rotate(10 235 76)"/>
-            </g>
-            <g fill="#FFF8EC" stroke="#D8B982" stroke-width="1">
-              <circle cx="200" cy="82" r="24"/><circle cx="174" cy="94" r="18"/><circle cx="226" cy="94" r="18"/>
-              <circle cx="156" cy="112" r="14"/><circle cx="244" cy="112" r="14"/>
-            </g>
-            <g fill="#F4DCE0" opacity="0.85">
-              <circle cx="188" cy="88" r="11"/><circle cx="212" cy="88" r="11"/><circle cx="200" cy="74" r="10"/>
-            </g>
-            <g fill="#E5C878">
-              <rect x="148" y="205" width="12" height="40" rx="2" fill="#FFFDF8" stroke="#C5A059"/>
-              <rect x="240" y="205" width="12" height="40" rx="2" fill="#FFFDF8" stroke="#C5A059"/>
-              <rect x="193" y="192" width="14" height="53" rx="2" fill="#FFFDF8" stroke="#C5A059"/>
-              <ellipse cx="154" cy="198" rx="3" ry="5"/><ellipse cx="200" cy="185" rx="3.5" ry="6"/><ellipse cx="246" cy="198" rx="3" ry="5"/>
-            </g>
-            <text x="200" y="264" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="14">Floral Silk Mandap</text>
-          </svg>`,
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
-            <defs><linearGradient id="gBg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCF6E8"/><stop offset="55%" stop-color="#F7DFC7"/><stop offset="100%" stop-color="#D7E2CF"/></linearGradient></defs>
-            <rect width="400" height="280" fill="url(#gBg1)"/>
-            <circle cx="200" cy="122" r="46" fill="#E9CB7D" opacity="0.72"/>
-            <path d="M0 198 Q200 175 400 198 V280 H0 Z" fill="#9EB7AA" opacity="0.62"/>
-            <path d="M85 196 V135 Q120 112 155 135 V196 Z" fill="#FFFDF8" opacity="0.82"/>
-            <path d="M245 196 V135 Q280 112 315 135 V196 Z" fill="#FFFDF8" opacity="0.82"/>
-            <path d="M155 196 V118 Q200 92 245 118 V196 Z" fill="#F2E6CF" opacity="0.9"/>
-            <circle cx="188" cy="166" r="9" fill="#4A5D3F"/><path d="M174 205 C176 180 200 180 202 205 Z" fill="#4A5D3F"/>
-            <circle cx="212" cy="170" r="8.5" fill="#7D5E45"/><path d="M198 205 C200 183 224 183 226 205 Z" fill="#8C3E52"/>
-            <text x="200" y="256" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="14">Golden Hour Palace Terrace</text>
-          </svg>`,
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
-            <defs><linearGradient id="gBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#566B4A"/><stop offset="100%" stop-color="#2E3C26"/></linearGradient></defs>
-            <rect width="400" height="280" fill="url(#gBg2)"/>
-            <circle cx="200" cy="128" r="78" fill="none" stroke="#E5C878" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <circle cx="200" cy="128" r="64" fill="none" stroke="#FFF4CE" stroke-width="1" opacity="0.6"/>
-            <circle cx="182" cy="130" r="24" fill="none" stroke="#F6E2A3" stroke-width="5"/>
-            <circle cx="218" cy="130" r="24" fill="none" stroke="#E5C878" stroke-width="5"/>
-            <polygon points="218,98 228,107 218,116 208,107" fill="#FFFDF8" stroke="#E5C878" stroke-width="1.5"/>
-            <g fill="#E6A4B4" opacity="0.85"><circle cx="118" cy="96" r="10"/><circle cx="282" cy="160" r="10"/><circle cx="132" cy="168" r="7"/><circle cx="272" cy="92" r="7"/></g>
-            <text x="200" y="246" text-anchor="middle" fill="#F8E5A8" font-family="Georgia, serif" font-style="italic" font-size="14">Sacred Rings &amp; Vows</text>
-          </svg>`,
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
-            <defs><linearGradient id="gBg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7EFE0"/><stop offset="100%" stop-color="#E7D8BD"/></linearGradient></defs>
-            <rect width="400" height="280" fill="url(#gBg3)"/>
-            <rect x="65" y="162" width="270" height="58" rx="14" fill="#FFFDF8" stroke="#C5A059" stroke-width="1.5"/>
-            <ellipse cx="140" cy="162" rx="34" ry="8" fill="#8E9E82" opacity="0.45"/>
-            <ellipse cx="260" cy="162" rx="34" ry="8" fill="#8E9E82" opacity="0.45"/>
-            <circle cx="130" cy="154" r="10" fill="#E8A4B2"/><circle cx="148" cy="154" r="10" fill="#FFFDF8"/>
-            <circle cx="252" cy="154" r="10" fill="#FFFDF8"/><circle cx="270" cy="154" r="10" fill="#E8A4B2"/>
-            <g fill="#E5C878" opacity="0.9">
-              <circle cx="120" cy="70" r="8"/><circle cx="200" cy="54" r="10"/><circle cx="280" cy="70" r="8"/>
-              <line x1="120" y1="0" x2="120" y2="62" stroke="#C5A059" stroke-width="1.2"/>
-              <line x1="200" y1="0" x2="200" y2="44" stroke="#C5A059" stroke-width="1.2"/>
-              <line x1="280" y1="0" x2="280" y2="62" stroke="#C5A059" stroke-width="1.2"/>
-            </g>
-            <text x="200" y="254" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="14">Candlelit Celebration</text>
-          </svg>`
-        ];
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgs[variant]);
-      }
+      const DEFAULT_STORY_PHOTOS = [
+        buildStoryArtwork(0),
+        buildStoryArtwork(1),
+        buildStoryArtwork(2)
+      ];
 
+      // Uses your exact 3 filenames (IMG_0126.JPG.jpg, IMG_0143.JPG.jpg, IMG_0128.JPG.jpg) when placed beside index.html on GitHub,
+      // and automatically falls back to real Indian engagement photography if viewed before uploading the JPGs!
       const DEFAULT_GALLERY_PHOTOS = [
-        { src: buildGalleryArtwork(0), caption: "Floral Silk Mandap" },
-        { src: buildGalleryArtwork(1), caption: "Golden Hour Palace Terrace" },
-        { src: buildGalleryArtwork(2), caption: "Sacred Rings & Vows" },
-        { src: buildGalleryArtwork(3), caption: "Candlelit Celebration" }
+        {
+          src: "photo1.jpg",
+          fallback: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          caption: "Suraj & Tina · Engagement Portrait 1"
+        },
+        {
+          src: "photo2.jpg",
+          fallback: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          caption: "Suraj & Tina · Engagement Portrait 2"
+        },
+        {
+          src: "photo3.jpg",
+          fallback: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          caption: "Suraj & Tina · Engagement Portrait 3"
+        }
       ];
 
       const DEFAULT_DATA = {
-        groomName: "Aarav",
-        groomFamily: "Sharma",
-        groomParents: "Son of Mr. Rajesh Sharma & Mrs. Sunita Sharma",
-        brideName: "Ananya",
-        brideFamily: "Verma",
-        brideParents: "Daughter of Mr. Vikram Verma & Mrs. Meera Verma",
-        monogram: "A·A",
-        weddingDateISO: "2026-12-12",
-        pherasTime: "7:30 PM",
-        venueName: "The Oberoi Udaivilas",
-        venueAddress: "Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001",
-        mapsUrl: "https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur",
-        receptionTime: "7:30 PM onwards",
-        receptionDress: "Black tie & sarees",
-        whatsappPhone: "",
+        groomName: "Suraj",
+        groomFamily: "Mali",
+        groomParents: "Son of Shri Shankar Lal Mali & Smt. Sugna Mali",
+        brideName: "Tina",
+        brideFamily: "Mali",
+        brideParents: "Daughter of Shri Pushkar Ji Mali & Smt. Leela Mali",
+        monogram: "S·T",
+        weddingDateISO: "2026-12-06",
+        pherasTime: "8:15 AM",
+        venueName: "Sukhwal Bhawan",
+        venueAddress: "Sukhwal Bhawan, Sanjay Colony, Bhilwara, Rajasthan 311001",
+        mapsUrl: "https://maps.google.com/?q=Sukhwal+Bhawan,+Sanjay+Colony,+Bhilwara,+Rajasthan+311001",
+        receptionTime: "5:00 PM onwards",
+        receptionDress: "Festive & Traditional",
+        whatsappPhone: "919413666296",
         storyCaptions: [
-          "First coffee & endless talks · Jaipur · 2022",
-          "Sunset walk by the lake · Udaipur · 2024",
-          "She said yes under the stars · Jodhpur · 2025"
+          "First Coffee · 6 May",
+          "First Long Drive · 10 May",
+          "Engagement · 16 Nov"
         ],
-        storyPhotos: [
-          buildStoryArtwork(0),
-          buildStoryArtwork(1),
-          buildStoryArtwork(2)
-        ],
+        storyPhotos: [...DEFAULT_STORY_PHOTOS],
         galleryPhotos: DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p })),
         updatedAt: 0
       };
@@ -2662,63 +2626,68 @@
       function formatShortFestivityDate(baseDate, offsetDays) {
         const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays);
         const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
-        const day = d.getDate();
+        const day = String(d.getDate()).padStart(2, "0");
         const month = d.toLocaleDateString("en-US", { month: "short" });
         return `${weekday}, ${day} ${month}`;
       }
 
       function getFestivitiesList() {
         const { dt } = parseWeddingDate(inviteData.weddingDateISO, inviteData.pherasTime);
+        const dayMinus4 = formatShortFestivityDate(dt, -4);
         const dayMinus2 = formatShortFestivityDate(dt, -2);
         const dayMinus1 = formatShortFestivityDate(dt, -1);
         const dayZero = formatShortFestivityDate(dt, 0);
 
         return [
           {
-            name: "Mata ki Chowki",
-            dayTime: `${dayMinus2} · 5:00 PM`,
-            place: "Courtyard Pavilion",
-            dressCode: "Traditional · Beige & Gold",
-            headerBg: "linear-gradient(135deg, #EAD8B8 0%, #D6B77C 100%)",
-            headerText: "#4A5D3F",
-            swatches: ["#F3E8D2", "#C5A059"],
+            name: "Vinayak Sthapana",
+            dayTime: `${dayMinus4} · 7:15 AM`,
+            dressCode: "Traditional · Saffron & Gold",
+            headerBg: "linear-gradient(135deg, #EBD5B3 0%, #D4B170 100%)",
+            headerText: "#3E4D35",
+            swatches: ["#F59E0B", "#C5A059"],
             icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5 C19 10, 19 14, 16 17 C13 14, 13 10, 16 5 Z"/><path d="M6 19 H26 C24 25, 19 27, 16 27 C13 27, 8 25, 6 19 Z"/><line x1="11" y1="27" x2="21" y2="27"/></svg>`
           },
           {
-            name: "Haldi",
-            dayTime: `${dayMinus1} · 10:30 AM`,
-            place: "Poolside Lawn",
-            dressCode: "Wear yellow",
-            headerBg: "linear-gradient(135deg, #F9DC6B 0%, #EAB62D 100%)",
-            headerText: "#3D2B05",
-            swatches: ["#FDE047", "#EAB308"],
+            name: "Bada Vinayak",
+            dayTime: `${dayMinus4} · 8:15 AM`,
+            dressCode: "Festive · Cream & Gold",
+            headerBg: "linear-gradient(135deg, #697B5C 0%, #4A5D3F 100%)",
+            headerText: "#FFFDF8",
+            swatches: ["#FAF6EE", "#C5A059"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10"/><path d="M16 10v12M10 16h12"/></svg>`
+          },
+          {
+            name: "Haldi Rasm",
+            dayTime: `${dayMinus2} · 11:15 AM`,
+            dressCode: "Pink Theme · Shades of Pink",
+            headerBg: "linear-gradient(135deg, #F6B8C8 0%, #DE6E8E 100%)",
+            headerText: "#4A1224",
+            swatches: ["#F9A8D4", "#EC4899"],
             icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.2 2.2M22.3 22.3l2.2 2.2M24.5 7.5l-2.2 2.2M9.7 22.3l-2.2 2.2"/></svg>`
           },
           {
-            name: "Mehendi",
-            dayTime: `${dayMinus1} · 4:00 PM`,
-            place: "Lotus Terrace",
-            dressCode: "Shades of green",
-            headerBg: "linear-gradient(135deg, #697B5C 0%, #4A5D3F 100%)",
-            headerText: "#FFFDF8",
-            swatches: ["#86EFAC", "#4A5D3F"],
-            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V11"/><path d="M16 19c-5 0-8-4-8-8 4 0 8 3 8 8z"/><path d="M16 15c5 0 8-4 8-8-4 0-8 3-8 8z"/></svg>`
+            name: "Mangal Kalash",
+            dayTime: `${dayMinus1} · 5:15 PM`,
+            dressCode: "Traditional · Crimson & Gold",
+            headerBg: "linear-gradient(135deg, #C86D51 0%, #9E3F2B 100%)",
+            headerText: "#FFF8EB",
+            swatches: ["#DC2626", "#E5C878"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13h10l-1.5 2.5c3 2 3.5 8-0.5 11h-6c-4-3-3.5-9-0.5-11L11 13z"/><circle cx="16" cy="9.5" r="2.5"/></svg>`
           },
           {
-            name: "Sangeet",
+            name: "Bindauli",
             dayTime: `${dayMinus1} · 8:00 PM`,
-            place: "Crystal Ballroom",
-            dressCode: "Indo-western · Purple & Pink",
-            headerBg: "linear-gradient(135deg, #7B2869 0%, #B83B6E 100%)",
-            headerText: "#FFF7FA",
-            swatches: ["#7E22CE", "#EC4899"],
+            dressCode: "Royal · Emerald & Gold",
+            headerBg: "linear-gradient(135deg, #4A5D3F 0%, #2B3723 100%)",
+            headerText: "#F8E5A8",
+            swatches: ["#10B981", "#D4AF37"],
             icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 23V9l12-3v14"/><circle cx="9" cy="23" r="3"/><circle cx="21" cy="20" r="3"/></svg>`
           },
           {
-            name: "Baraat & Pheras",
+            name: "Panigrahan Sanskar",
             dayTime: `${dayZero} · ${inviteData.pherasTime}`,
-            place: "Royal Mandap",
-            dressCode: "Festive · Red & Gold",
+            dressCode: "Bridal & Festive · Red & Gold",
             headerBg: "linear-gradient(135deg, #7A1324 0%, #4A0E1C 100%)",
             headerText: "#F7E3A8",
             swatches: ["#B91C1C", "#D4AF37"],
@@ -2738,38 +2707,38 @@
       }
 
       function parseTimeParts(timeStr) {
-        const match = String(timeStr || "7:30 PM").trim().match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
-        if (!match) return { hours: 19, minutes: 30 };
+        const match = String(timeStr || "8:15 AM").trim().match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+        if (!match) return { hours: 8, minutes: 15 };
         let hours = parseInt(match[1], 10);
         const minutes = match[2] !== undefined ? parseInt(match[2], 10) : 0;
         const period = (match[3] || "").toUpperCase();
         if (period === "PM" && hours < 12) hours += 12;
         if (period === "AM" && hours === 12) hours = 0;
-        if (Number.isNaN(hours) || hours < 0 || hours > 23) hours = 19;
-        if (Number.isNaN(minutes) || minutes < 0 || minutes > 59) return { hours, minutes: 30 };
+        if (Number.isNaN(hours) || hours < 0 || hours > 23) hours = 8;
+        if (Number.isNaN(minutes) || minutes < 0 || minutes > 59) return { hours, minutes: 15 };
         return { hours, minutes };
       }
 
       function parseWeddingDate(isoStr, timeStr) {
-        const parts = String(isoStr || "2026-12-12").split("-").map(Number);
+        const parts = String(isoStr || "2026-12-06").split("-").map(Number);
         const y = parts[0] || 2026;
         const m = (parts[1] || 12) - 1;
-        const d = parts[2] || 12;
+        const d = parts[2] || 6;
         const { hours, minutes } = parseTimeParts(timeStr || inviteData.pherasTime);
         const dt = new Date(y, m, d, hours, minutes, 0);
         if (Number.isNaN(dt.getTime())) {
           return {
-            dt: new Date(2026, 11, 12, 19, 30, 0),
-            weekday: "Saturday",
-            dayNum: "12",
+            dt: new Date(2026, 11, 6, 8, 15, 0),
+            weekday: "Sunday",
+            dayNum: "06",
             monthYear: "December 2026",
-            fullFormatted: "Saturday, 12 December 2026"
+            fullFormatted: "Sunday, 6 December 2026"
           };
         }
         return {
           dt,
           weekday: dt.toLocaleDateString("en-US", { weekday: "long" }),
-          dayNum: String(dt.getDate()),
+          dayNum: String(dt.getDate()).padStart(2, "0"),
           monthYear: dt.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
           fullFormatted: dt.toLocaleDateString("en-US", {
             weekday: "long",
@@ -2803,8 +2772,8 @@
             inviteData.weddingDateISO,
             inviteData.pherasTime
           );
-          const gInitial = (inviteData.groomName.trim()[0] || "A").toUpperCase();
-          const bInitial = (inviteData.brideName.trim()[0] || "A").toUpperCase();
+          const gInitial = (inviteData.groomName.trim()[0] || "S").toUpperCase();
+          const bInitial = (inviteData.brideName.trim()[0] || "T").toUpperCase();
           const computedMonogram = inviteData.monogram.trim() || `${gInitial}·${bInitial}`;
 
           document.title = `Shubh Vivah — ${inviteData.groomName} & ${inviteData.brideName}`;
@@ -2819,7 +2788,7 @@
           document.getElementById("reveal-weekday").textContent = weekday.toUpperCase();
           document.getElementById("reveal-day-num").textContent = dayNum;
           document.getElementById("reveal-month-year").textContent = monthYear;
-          document.getElementById("reveal-pheras-detail").textContent = `Pheras · ${inviteData.pherasTime}`;
+          document.getElementById("reveal-pheras-detail").textContent = `Panigrahan Sanskar · ${inviteData.pherasTime}`;
 
           // Google Calendar Link
           const endDt = new Date(dt.getTime() + 4 * 60 * 60 * 1000);
@@ -2827,9 +2796,9 @@
           const endStamp = formatGoogleCalendarTimestamp(endDt);
           const calTitle = encodeURIComponent(`${inviteData.groomName} & ${inviteData.brideName} — Shubh Vivah`);
           const calDetails = encodeURIComponent(
-            `Wedding celebration (Pheras at ${inviteData.pherasTime}) of ${inviteData.groomName} & ${inviteData.brideName}.`
+            `Panigrahan Sanskar (${inviteData.pherasTime}) & Reception (${inviteData.receptionTime}) of ${inviteData.groomName} & ${inviteData.brideName}.`
           );
-          const calLocation = encodeURIComponent(`${inviteData.venueName}, ${inviteData.venueAddress}`);
+          const calLocation = encodeURIComponent(inviteData.venueAddress);
           document.getElementById("google-calendar-btn").href =
             `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${startStamp}/${endStamp}&details=${calDetails}&location=${calLocation}`;
 
@@ -2849,7 +2818,7 @@
           // Reception Card
           document.getElementById("reception-date-el").textContent = fullFormatted;
           document.getElementById("reception-time-el").textContent = inviteData.receptionTime;
-          document.getElementById("reception-venue-el").textContent = `The Grand Darbar Hall, ${inviteData.venueName}`;
+          document.getElementById("reception-venue-el").textContent = inviteData.venueAddress;
           document.getElementById("reception-dress-el").textContent = inviteData.receptionDress;
 
           // Venue & Directions
@@ -2861,12 +2830,13 @@
           );
 
           // Closing Line & Hashtag
-          document.getElementById("closing-families-el").textContent =
-            `With love, the ${inviteData.groomFamily} & ${inviteData.brideFamily} families`;
+          const sameFamily = inviteData.groomFamily.trim().toLowerCase() === inviteData.brideFamily.trim().toLowerCase();
+          document.getElementById("closing-families-el").textContent = sameFamily
+            ? `With love, the ${inviteData.groomFamily} family`
+            : `With love, the ${inviteData.groomFamily} & ${inviteData.brideFamily} families`;
           document.getElementById("closing-hashtag-el").textContent =
             `#${inviteData.groomName.replace(/\s+/g, "")}Ki${inviteData.brideName.replace(/\s+/g, "")} · Shubh Vivah`;
 
-          // Re-render festivities & photo gallery so UI stays synced
           renderFestivities();
           renderGalleryCarousel();
         } catch (err) {}
@@ -2968,7 +2938,7 @@
       requestAnimationFrame(renderPetalsLoop);
 
       /* ============================================================
-         0 -> 1: VIDEO-FAITHFUL DOORS, MORPHING SILK CURTAINS & HERO REVEAL
+         0 -> 1: DOORS, MORPHING SILK CURTAINS & HERO REVEAL
          ============================================================ */
       const entranceStage = document.getElementById("intro-stage");
       const crestSealBtn = document.getElementById("crest-seal-btn");
@@ -3025,7 +2995,6 @@
 
         const innerEdgePath = `M ${mx(edge1.xTop)},0 C ${c1x},${c1y} ${c2x},${c2y} ${mx(edge1.xTie)},${edge1.yTie.toFixed(1)} C ${c3x},${c3y} ${c4x},${c4y} ${mx(edge1.xBot)},${edge1.yBot.toFixed(1)}`;
 
-        // 7 flowing silk pleat ridges & shadow valleys
         const foldRatios = [0.11, 0.24, 0.37, 0.5, 0.63, 0.76, 0.89];
         const foldPaths = foldRatios
           .map((u, idx) => {
@@ -3211,9 +3180,8 @@
         isOpening = true;
         clearEntranceTimers();
         const currentRun = entranceRunId;
-        playWelcomeChime();
+        startBackgroundWeddingMusic(true);
 
-        // Step 1 (0.00s): Seal lifts away & embossed olive doors part outward revealing pleated cream silk curtains
         document.body.classList.remove("cover-locked");
         entranceStage.classList.add("doors-opening", "stage-unlocked");
 
@@ -3224,7 +3192,6 @@
           brideEl.textContent = "";
         }
 
-        // Step 2 (1.25s): Pleated cream silk curtains split at seam & sweep into top-corner tied-back swags
         entranceTimers.push(
           setTimeout(async () => {
             if (currentRun !== entranceRunId) return;
@@ -3233,7 +3200,6 @@
             await animateCurtainsOpen(1750, currentRun);
             if (currentRun !== entranceRunId) return;
 
-            // Step 3 (3.00s): Hand off seamlessly to identical Hero corner swags
             entranceStage.classList.add("intro-fading");
             entranceTimers.push(
               setTimeout(() => {
@@ -3245,7 +3211,6 @@
           }, 1250)
         );
 
-        // Step 2b (2.15s): Hero typography fades in gracefully while curtains finish settling
         entranceTimers.push(
           setTimeout(async () => {
             if (currentRun !== entranceRunId) return;
@@ -3394,6 +3359,200 @@
           });
         });
       }
+
+      /* ============================================================
+         SOFT BACKGROUND WEDDING SONG (song.mp3 + SITAR FALLBACK)
+         ============================================================ */
+      const bgWeddingAudio = document.getElementById("bg-wedding-audio");
+      const sitarMusicBtn = document.getElementById("sitar-music-btn");
+      let audioContext = null;
+      let musicActive = false;
+      let useSynthFallback = false;
+      let sitarTimer = null;
+      let tanpuraOsc1 = null;
+      let tanpuraOsc2 = null;
+      let tanpuraGain = null;
+      let activePluckNodes = [];
+
+      if (bgWeddingAudio) {
+        bgWeddingAudio.volume = 0.22; // Dhimi (soft) background volume
+        bgWeddingAudio.addEventListener("error", () => {
+          useSynthFallback = true;
+          if (musicActive) beginSitarPlayback();
+        });
+      }
+
+      const YAMAN_NOTES = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25];
+      const RAGA_SEQ = [0, 2, 4, 5, 7, 5, 4, 2, 4, 2, 1, 0];
+      let noteCursor = 0;
+
+      function playSitarPluck(freq) {
+        if (!audioContext || !musicActive) return;
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const overtone = audioContext.createOscillator();
+        const filter = audioContext.createBiquadFilter();
+        const gain = audioContext.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.008, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.55);
+
+        overtone.type = "sine";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(freq * 3, now);
+        filter.Q.setValueAtTime(2.6, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.028, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+
+        osc.connect(filter);
+        overtone.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioContext.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 1.55);
+        overtone.stop(now + 1.55);
+
+        const entry = { osc, overtone, gain };
+        activePluckNodes.push(entry);
+        osc.onended = () => {
+          activePluckNodes = activePluckNodes.filter((item) => item !== entry);
+        };
+      }
+
+      function startTanpuraDrone() {
+        if (!audioContext) return;
+        stopTanpuraDrone(true);
+        const now = audioContext.currentTime;
+        tanpuraGain = audioContext.createGain();
+        tanpuraGain.gain.setValueAtTime(0.0001, now);
+        tanpuraGain.gain.linearRampToValueAtTime(0.009, now + 0.15);
+        tanpuraGain.connect(audioContext.destination);
+
+        tanpuraOsc1 = audioContext.createOscillator();
+        tanpuraOsc1.type = "sine";
+        tanpuraOsc1.frequency.setValueAtTime(130.81, now);
+
+        tanpuraOsc2 = audioContext.createOscillator();
+        tanpuraOsc2.type = "sine";
+        tanpuraOsc2.frequency.setValueAtTime(196.0, now);
+
+        tanpuraOsc1.connect(tanpuraGain);
+        tanpuraOsc2.connect(tanpuraGain);
+        tanpuraOsc1.start(now);
+        tanpuraOsc2.start(now);
+      }
+
+      function stopTanpuraDrone(immediate = false) {
+        try {
+          const osc1 = tanpuraOsc1;
+          const osc2 = tanpuraOsc2;
+          const g = tanpuraGain;
+          tanpuraOsc1 = null;
+          tanpuraOsc2 = null;
+          tanpuraGain = null;
+
+          if (!g) return;
+          if (immediate || !audioContext) {
+            if (osc1) { osc1.stop(); osc1.disconnect(); }
+            if (osc2) { osc2.stop(); osc2.disconnect(); }
+            g.disconnect();
+          } else {
+            const now = audioContext.currentTime;
+            g.gain.cancelScheduledValues(now);
+            g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+            setTimeout(() => {
+              try {
+                if (osc1) { osc1.stop(); osc1.disconnect(); }
+                if (osc2) { osc2.stop(); osc2.disconnect(); }
+                g.disconnect();
+              } catch (e) {}
+            }, 60);
+          }
+        } catch (e) {}
+      }
+
+      function stopAllPluckNodes() {
+        activePluckNodes.forEach(({ osc, overtone, gain }) => {
+          try {
+            osc.stop();
+            overtone.stop();
+            gain.disconnect();
+          } catch (e) {}
+        });
+        activePluckNodes = [];
+      }
+
+      function beginSitarPlayback() {
+        if (!musicActive) return;
+        if (!audioContext) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext = new AudioCtx();
+        }
+        const run = () => {
+          clearInterval(sitarTimer);
+          startTanpuraDrone();
+          playSitarPluck(YAMAN_NOTES[RAGA_SEQ[noteCursor % RAGA_SEQ.length]]);
+          noteCursor++;
+          sitarTimer = setInterval(() => {
+            playSitarPluck(YAMAN_NOTES[RAGA_SEQ[noteCursor % RAGA_SEQ.length]]);
+            noteCursor++;
+          }, 760);
+        };
+        if (audioContext.state === "suspended") {
+          audioContext.resume().then(run).catch(() => {});
+        } else {
+          run();
+        }
+      }
+
+      function startBackgroundWeddingMusic(fromAutoTap = false) {
+        if (musicActive) return;
+        musicActive = true;
+        sitarMusicBtn.classList.add("is-playing");
+
+        if (bgWeddingAudio && !useSynthFallback) {
+          bgWeddingAudio.volume = 0.22;
+          const playPromise = bgWeddingAudio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              useSynthFallback = true;
+              beginSitarPlayback();
+            });
+          }
+        } else {
+          beginSitarPlayback();
+        }
+      }
+
+      function stopBackgroundWeddingMusic() {
+        musicActive = false;
+        sitarMusicBtn.classList.remove("is-playing");
+        if (bgWeddingAudio) {
+          try { bgWeddingAudio.pause(); } catch (e) {}
+        }
+        clearInterval(sitarTimer);
+        sitarTimer = null;
+        stopTanpuraDrone(false);
+        stopAllPluckNodes();
+      }
+
+      sitarMusicBtn.addEventListener("click", () => {
+        if (musicActive) {
+          stopBackgroundWeddingMusic();
+        } else {
+          startBackgroundWeddingMusic(false);
+        }
+      });
 
       /* ============================================================
          SECTION 2: PULL-TO-REVEAL SCROLL + EDGE-TO-EDGE GLITTER HEART
@@ -3582,7 +3741,6 @@
         hCtx.fillStyle = sheenGrad;
         hCtx.fillRect(0, 0, w, h);
 
-        // Fine velvet noise grain across the heart
         for (let i = 0; i < 4800; i++) {
           const px = Math.random() * w;
           const py = Math.random() * h;
@@ -3604,7 +3762,6 @@
           }
         }
 
-        // Bright diamond sparkle glints across the heart
         const glintCoords = [
           [72, 62, 3.4], [164, 58, 3.0], [120, 108, 3.8],
           [48, 96, 2.8], [192, 104, 3.1], [120, 162, 2.9],
@@ -3754,7 +3911,6 @@
         }
       });
 
-      // Live Countdown Timer
       function tickCountdown() {
         const { dt } = parseWeddingDate(inviteData.weddingDateISO, inviteData.pherasTime);
         const rawDiff = dt.getTime() - Date.now();
@@ -3766,7 +3922,6 @@
       }
       setInterval(tickCountdown, 1000);
 
-      // Download .ICS Calendar File (RFC 5545 compliant)
       function escapeIcsText(val) {
         return String(val ?? "")
           .replace(/\\/g, "\\\\")
@@ -3794,7 +3949,7 @@
           `DTEND:${endStamp}`,
           `SUMMARY:${escapeIcsText(`${inviteData.groomName} & ${inviteData.brideName} — Shubh Vivah`)}`,
           `LOCATION:${escapeIcsText(`${inviteData.venueName}, ${inviteData.venueAddress}`)}`,
-          `DESCRIPTION:${escapeIcsText(`Wedding celebration (Pheras at ${inviteData.pherasTime}).`)}`,
+          `DESCRIPTION:${escapeIcsText(`Panigrahan Sanskar at ${inviteData.pherasTime} & Reception at ${inviteData.receptionTime}.`)}`,
           "END:VEVENT",
           "END:VCALENDAR"
         ].join("\r\n");
@@ -3803,7 +3958,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "Shubh_Vivah_Save_The_Date.ics";
+        a.download = "Shubh_Vivah_Suraj_Tina.ics";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3901,6 +4056,7 @@
         if (!list.length || !lightboxModal) return;
         activeLightboxIndex = ((idx % list.length) + list.length) % list.length;
         const item = list[activeLightboxIndex];
+        lightboxImg.onerror = item.fallback ? () => { lightboxImg.onerror = null; lightboxImg.src = item.fallback; } : null;
         lightboxImg.src = item.src;
         lightboxImg.alt = item.caption || `Wedding photo ${activeLightboxIndex + 1}`;
         lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${list.length}`;
@@ -3936,24 +4092,29 @@
           ? inviteData.galleryPhotos
           : DEFAULT_GALLERY_PHOTOS;
 
-        galleryTrack.innerHTML = photos.map((item, idx) => `
-          <article class="gallery-slide ${idx === 0 ? "is-centered" : ""}" data-gal-idx="${idx}">
-            <div class="gallery-card-frame" role="button" tabindex="0" aria-label="View photo ${idx + 1}">
-              <div class="gallery-card-inner">
-                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption || `Wedding moment ${idx + 1}`)}" class="w-full h-full object-cover" />
+        galleryTrack.innerHTML = photos.map((item, idx) => {
+          const fallbackAttr = item.fallback
+            ? `onerror="this.onerror=null; this.src='${escapeHtml(item.fallback)}';"`
+            : "";
+          return `
+            <article class="gallery-slide ${idx === 0 ? "is-centered" : ""}" data-gal-idx="${idx}">
+              <div class="gallery-card-frame" role="button" tabindex="0" aria-label="View photo ${idx + 1}">
+                <div class="gallery-card-inner">
+                  <img src="${escapeHtml(item.src)}" ${fallbackAttr} alt="${escapeHtml(item.caption || `Suraj & Tina ${idx + 1}`)}" class="w-full h-full object-cover object-top" />
+                </div>
+                ${photos.length > 1 ? `
+                  <button
+                    type="button"
+                    data-remove-gal="${idx}"
+                    class="gallery-remove-btn"
+                    aria-label="Remove photo ${idx + 1}"
+                    title="Remove photo"
+                  >✕</button>
+                ` : ""}
               </div>
-              ${photos.length > 1 ? `
-                <button
-                  type="button"
-                  data-remove-gal="${idx}"
-                  class="gallery-remove-btn"
-                  aria-label="Remove photo ${idx + 1}"
-                  title="Remove photo"
-                >✕</button>
-              ` : ""}
-            </div>
-          </article>
-        `).join("");
+            </article>
+          `;
+        }).join("");
 
         galleryDots.innerHTML = photos.map((_, idx) => `
           <button type="button" data-gal-dot="${idx}" aria-label="Go to photo ${idx + 1}" class="min-w-[24px] min-h-[28px] flex items-center justify-center">
@@ -4031,7 +4192,7 @@
               const dataUrl = await compressUploadedImage(file, 900, 0.82);
               uploadedItems.push({
                 src: dataUrl,
-                caption: file.name.replace(/\.[^.]+$/, "") || "Wedding Moment"
+                caption: file.name.replace(/\.[^.]+$/, "") || "Suraj & Tina"
               });
             } catch (err) {}
           }
@@ -4040,14 +4201,20 @@
             showToastMessage("Could not load selected image");
             return;
           }
-          const newStartIdx = inviteData.galleryPhotos.length;
-          inviteData.galleryPhotos.push(...uploadedItems);
+          // Replace placeholder defaults if user hasn't uploaded custom photos yet
+          const hasOnlyDefaults = inviteData.galleryPhotos.every((p) => Boolean(p.fallback));
+          if (hasOnlyDefaults && uploadedItems.length >= 3) {
+            inviteData.galleryPhotos = uploadedItems;
+          } else {
+            inviteData.galleryPhotos.push(...uploadedItems);
+          }
+          const newStartIdx = hasOnlyDefaults && uploadedItems.length >= 3 ? 0 : Math.max(0, inviteData.galleryPhotos.length - uploadedItems.length);
           const savedOk = persistInviteDataSafely();
           renderGalleryCarousel(newStartIdx);
           showToastMessage(
             savedOk
               ? `${uploadedItems.length} photo(s) added to gallery!`
-              : "Added for session (storage limit reached — use Download index.html)"
+              : "Added for session (use ✏️ → Download index.html to save)"
           );
         });
       }
@@ -4100,12 +4267,6 @@
                   <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
                 </svg>
                 <span class="font-ui text-xs font-medium">${escapeHtml(item.dayTime)}</span>
-              </div>
-              <div class="flex items-center gap-2.5 text-[#55634D]">
-                <svg class="w-4 h-4 text-[#C5A059] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span class="font-ui text-xs">${escapeHtml(item.place)}</span>
               </div>
               <div class="pt-2.5 border-t border-[#C5A059]/30 flex items-center justify-between gap-2">
                 <span class="font-caps text-[9px] text-[#697B5C]">Attire</span>
@@ -4202,7 +4363,7 @@
       }
 
       document.getElementById("copy-address-btn").addEventListener("click", async () => {
-        const fullAddress = `${inviteData.venueName}, ${inviteData.venueAddress}`;
+        const fullAddress = inviteData.venueAddress;
         let copied = false;
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           try {
@@ -4268,8 +4429,8 @@
         const guestCount = document.getElementById("rsvp-guest-count").value;
 
         const waText = isAttending
-          ? `Namaste! This is ${guestName}. I joyfully accept the wedding invitation of ${inviteData.groomName} & ${inviteData.brideName} and will be attending with ${guestCount} guest(s). Warmest wishes to the ${inviteData.groomFamily} & ${inviteData.brideFamily} families!`
-          : `Namaste! This is ${guestName}. Sadly I will not be able to attend the wedding of ${inviteData.groomName} & ${inviteData.brideName} in person, but sending my heartfelt blessings to both families!`;
+          ? `Namaste! This is ${guestName}. I joyfully accept the wedding invitation of ${inviteData.groomName} & ${inviteData.brideName} and will be attending with ${guestCount} guest(s). Warmest wishes to the ${inviteData.groomFamily} family!`
+          : `Namaste! This is ${guestName}. Sadly I will not be able to attend the wedding of ${inviteData.groomName} & ${inviteData.brideName} in person, but sending my heartfelt blessings to the ${inviteData.groomFamily} family!`;
 
         const cleanPhone = String(inviteData.whatsappPhone || "").replace(/\D/g, "");
         const waBase = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
@@ -4286,163 +4447,6 @@
       document.getElementById("rsvp-reedit-btn").addEventListener("click", () => {
         rsvpSuccess.classList.add("hidden");
         rsvpForm.classList.remove("hidden");
-      });
-
-      /* ============================================================
-         SYNTHESIZED INDIAN CLASSICAL SITAR & TANPURA MUSIC (WEB AUDIO)
-         ============================================================ */
-      let audioContext = null;
-      let musicActive = false;
-      let sitarTimer = null;
-      let tanpuraOsc1 = null;
-      let tanpuraOsc2 = null;
-      let tanpuraGain = null;
-      let activePluckNodes = [];
-      const sitarMusicBtn = document.getElementById("sitar-music-btn");
-
-      const YAMAN_NOTES = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25];
-      const RAGA_SEQ = [0, 2, 4, 5, 7, 5, 4, 2, 4, 2, 1, 0];
-      let noteCursor = 0;
-
-      function playSitarPluck(freq) {
-        if (!audioContext || !musicActive) return;
-        const now = audioContext.currentTime;
-        const osc = audioContext.createOscillator();
-        const overtone = audioContext.createOscillator();
-        const filter = audioContext.createBiquadFilter();
-        const gain = audioContext.createGain();
-
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.008, now + 0.18);
-        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.55);
-
-        overtone.type = "sine";
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(freq * 3, now);
-        filter.Q.setValueAtTime(2.6, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.042, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-
-        osc.connect(filter);
-        overtone.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioContext.destination);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + 1.55);
-        overtone.stop(now + 1.55);
-
-        const entry = { osc, overtone, gain };
-        activePluckNodes.push(entry);
-        osc.onended = () => {
-          activePluckNodes = activePluckNodes.filter((item) => item !== entry);
-        };
-      }
-
-      function startTanpuraDrone() {
-        if (!audioContext) return;
-        stopTanpuraDrone(true);
-        const now = audioContext.currentTime;
-        tanpuraGain = audioContext.createGain();
-        tanpuraGain.gain.setValueAtTime(0.0001, now);
-        tanpuraGain.gain.linearRampToValueAtTime(0.012, now + 0.15);
-        tanpuraGain.connect(audioContext.destination);
-
-        tanpuraOsc1 = audioContext.createOscillator();
-        tanpuraOsc1.type = "sine";
-        tanpuraOsc1.frequency.setValueAtTime(130.81, now);
-
-        tanpuraOsc2 = audioContext.createOscillator();
-        tanpuraOsc2.type = "sine";
-        tanpuraOsc2.frequency.setValueAtTime(196.0, now);
-
-        tanpuraOsc1.connect(tanpuraGain);
-        tanpuraOsc2.connect(tanpuraGain);
-        tanpuraOsc1.start(now);
-        tanpuraOsc2.start(now);
-      }
-
-      function stopTanpuraDrone(immediate = false) {
-        try {
-          const osc1 = tanpuraOsc1;
-          const osc2 = tanpuraOsc2;
-          const g = tanpuraGain;
-          tanpuraOsc1 = null;
-          tanpuraOsc2 = null;
-          tanpuraGain = null;
-
-          if (!g) return;
-          if (immediate || !audioContext) {
-            if (osc1) { osc1.stop(); osc1.disconnect(); }
-            if (osc2) { osc2.stop(); osc2.disconnect(); }
-            g.disconnect();
-          } else {
-            const now = audioContext.currentTime;
-            g.gain.cancelScheduledValues(now);
-            g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-            setTimeout(() => {
-              try {
-                if (osc1) { osc1.stop(); osc1.disconnect(); }
-                if (osc2) { osc2.stop(); osc2.disconnect(); }
-                g.disconnect();
-              } catch (e) {}
-            }, 60);
-          }
-        } catch (e) {}
-      }
-
-      function stopAllPluckNodes() {
-        activePluckNodes.forEach(({ osc, overtone, gain }) => {
-          try {
-            osc.stop();
-            overtone.stop();
-            gain.disconnect();
-          } catch (e) {}
-        });
-        activePluckNodes = [];
-      }
-
-      function beginSitarPlayback() {
-        if (!musicActive || !audioContext) return;
-        clearInterval(sitarTimer);
-        startTanpuraDrone();
-        playSitarPluck(YAMAN_NOTES[RAGA_SEQ[noteCursor % RAGA_SEQ.length]]);
-        noteCursor++;
-        sitarTimer = setInterval(() => {
-          playSitarPluck(YAMAN_NOTES[RAGA_SEQ[noteCursor % RAGA_SEQ.length]]);
-          noteCursor++;
-        }, 760);
-      }
-
-      sitarMusicBtn.addEventListener("click", () => {
-        if (!audioContext) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          audioContext = new AudioCtx();
-        }
-
-        musicActive = !musicActive;
-        sitarMusicBtn.classList.toggle("is-playing", musicActive);
-
-        if (musicActive) {
-          if (audioContext.state === "suspended") {
-            audioContext.resume().then(beginSitarPlayback).catch(() => {});
-          } else {
-            beginSitarPlayback();
-          }
-        } else {
-          clearInterval(sitarTimer);
-          sitarTimer = null;
-          stopTanpuraDrone(false);
-          stopAllPluckNodes();
-        }
       });
 
       /* ============================================================
@@ -4490,7 +4494,7 @@
       function readCustomizeInputs() {
         const newGroom = document.getElementById("inp-groom-name").value.trim() || DEFAULT_DATA.groomName;
         const newBride = document.getElementById("inp-bride-name").value.trim() || DEFAULT_DATA.brideName;
-        const autoMonogram = `${(newGroom[0] || "A").toUpperCase()}·${(newBride[0] || "A").toUpperCase()}`;
+        const autoMonogram = `${(newGroom[0] || "S").toUpperCase()}·${(newBride[0] || "T").toUpperCase()}`;
 
         inviteData.groomName = newGroom;
         inviteData.groomFamily = document.getElementById("inp-groom-family").value.trim() || DEFAULT_DATA.groomFamily;
@@ -4589,20 +4593,27 @@
           if (!pendingGalleryPhotos) {
             pendingGalleryPhotos = (inviteData.galleryPhotos || DEFAULT_GALLERY_PHOTOS).map((p) => ({ ...p }));
           }
-          let added = 0;
+          const uploaded = [];
           for (const file of files) {
             try {
               const dataUrl = await compressUploadedImage(file, 900, 0.82);
-              pendingGalleryPhotos.push({
+              uploaded.push({
                 src: dataUrl,
-                caption: file.name.replace(/\.[^.]+$/, "") || "Wedding Moment"
+                caption: file.name.replace(/\.[^.]+$/, "") || "Suraj & Tina"
               });
-              added++;
             } catch (err) {}
           }
           modalGalleryUpload.value = "";
+          if (uploaded.length) {
+            const hasOnlyDefaults = pendingGalleryPhotos.every((p) => Boolean(p.fallback));
+            if (hasOnlyDefaults && uploaded.length >= 3) {
+              pendingGalleryPhotos = uploaded;
+            } else {
+              pendingGalleryPhotos.push(...uploaded);
+            }
+          }
           updateModalGalleryCount(pendingGalleryPhotos);
-          showToastMessage(added ? `${added} gallery photo(s) staged! Click Save & Apply.` : "Could not read image.");
+          showToastMessage(uploaded.length ? `${uploaded.length} couple photo(s) staged! Click Save & Apply.` : "Could not read image.");
         });
       }
 
@@ -4624,13 +4635,12 @@
         tickCountdown();
         if (!heartUnveiled) paintGlitterHeartFoil();
         closeCustomizeModal();
-        showToastMessage(savedOk ? "Invitation updated!" : "Saved for session (storage limit reached)");
+        showToastMessage(savedOk ? "Invitation updated!" : "Saved for session (use Download index.html to save)");
       });
 
       function buildStandaloneExportHtml() {
         const clone = document.documentElement.cloneNode(true);
 
-        // 1. Strip Tailwind runtime-injected <style> tags (keep our #main-invite-styles & old embedded scripts removed)
         const cloneHead = clone.querySelector("head");
         if (cloneHead) {
           cloneHead.querySelectorAll("style").forEach((styleEl) => {
@@ -4640,8 +4650,7 @@
           });
           cloneHead.querySelectorAll("#embedded-invite-config").forEach((s) => s.remove());
         }
-
-        // 2. Restore initial locked cover & clean UI state on clone
+        // 2. Restore initial locked cover & clean UI state on clone (live guest mode by default)
         const cloneBody = clone.querySelector("body");
         if (cloneBody) {
           cloneBody.className = "cover-locked";
@@ -4690,7 +4699,6 @@
           cloneMusicBtn.classList.remove("is-playing");
         }
 
-        // 3. Reset Save-the-Date scroll & glitter heart state
         const cloneScrollWrap = clone.querySelector("#royal-scroll-wrapper");
         if (cloneScrollWrap) {
           cloneScrollWrap.classList.remove("is-unrolled", "is-dragging");
@@ -4737,7 +4745,6 @@
         const cloneBrideEl = clone.querySelector("#typed-bride-el");
         if (cloneBrideEl) cloneBrideEl.classList.remove("type-cursor");
 
-        // 4. Reset RSVP form & dynamic scroll animations
         const cloneRsvpForm = clone.querySelector("#rsvp-form");
         if (cloneRsvpForm) {
           cloneRsvpForm.classList.remove("hidden");
@@ -4785,7 +4792,6 @@
           g.style.removeProperty("--echo-y");
         });
 
-        // 5. Inject embedded invite config cleanly into cloned <head>
         if (cloneHead) {
           const payload = {
             ...inviteData,
@@ -4858,6 +4864,9 @@
          ============================================================ */
       function initInvitationApp() {
         try {
+          if (isAdminEditMode) {
+            document.body.classList.add("admin-edit-mode");
+          }
           if (document.body.classList.contains("cover-locked")) {
             window.scrollTo({ top: 0, behavior: "auto" });
           }
