@@ -2458,16 +2458,29 @@
   </div>
 
   <!-- Soft Background Wedding Song (Place song.mp3 beside index.html on GitHub) -->
-  <audio id="bg-wedding-audio" src="song.mp3" loop preload="auto"></audio>
+  <audio id="bg-wedding-audio" src="./song.mp3" loop preload="auto" playsinline></audio>
 
   <script>
     (function () {
       "use strict";
 
       /* ============================================================
-         0. CORE STATE, STORY ARTWORKS, FESTIVITIES & SAFE HELPERS
+         GLOBAL TOAST HELPER (DEFINED FIRST SO AUDIO ERROR NEVER THROWS)
          ============================================================ */
-      const STORAGE_KEY = "suraj_tina_wedding_v1";
+      let toastTimer = null;
+      function showToastMessage(msg) {
+        const pill = document.getElementById("toast-pill");
+        if (!pill) return;
+        pill.textContent = msg;
+        pill.classList.remove("opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => pill.classList.add("opacity-0"), 2300);
+      }
+
+      /* ============================================================
+         0. CORE STATE, BESPOKE STORY ARTWORKS & SAFE HELPERS
+         ============================================================ */
+      const STORAGE_KEY = "olive_gold_wedding_v4";
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isAdminEditMode = new URLSearchParams(window.location.search).get("edit") === "1";
 
@@ -2527,22 +2540,25 @@
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgs[variant]);
       }
 
+      function buildGalleryFallback(label) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+          <defs>
+            <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF3E5"/><stop offset="100%" stop-color="#DFCFAF"/></linearGradient>
+          </defs>
+          <rect width="360" height="480" fill="url(#pBg)"/>
+          <rect x="18" y="18" width="324" height="444" rx="22" fill="none" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="180" cy="195" r="52" fill="#FFFDF8" stroke="#C5A059" stroke-width="1.8"/>
+          <text x="180" y="205" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-weight="bold" font-size="28" letter-spacing="3">S·T</text>
+          <text x="180" y="290" text-anchor="middle" fill="#4A5D3F" font-family="Georgia, serif" font-style="italic" font-size="20">Suraj &amp; Tina</text>
+          <text x="180" y="320" text-anchor="middle" fill="#85641E" font-family="sans-serif" font-size="11" letter-spacing="1.5">${escapeHtml(label)}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
       const DEFAULT_GALLERY_PHOTOS = [
-        {
-          src: "photo1.jpg",
-          fallback: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
-          caption: "Suraj & Tina — Portrait 1"
-        },
-        {
-          src: "photo2.jpg",
-          fallback: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-          caption: "Suraj & Tina — Portrait 2"
-        },
-        {
-          src: "photo3.jpg",
-          fallback: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
-          caption: "Suraj & Tina — Portrait 3"
-        }
+        { src: "./photo1.jpg", fallback: buildGalleryFallback("PHOTO1.JPG"), caption: "Suraj & Tina · Portrait I" },
+        { src: "./photo2.jpg", fallback: buildGalleryFallback("PHOTO2.JPG"), caption: "Suraj & Tina · Portrait II" },
+        { src: "./photo3.jpg", fallback: buildGalleryFallback("PHOTO3.JPG"), caption: "Suraj & Tina · Portrait III" }
       ];
 
       const DEFAULT_DATA = {
@@ -2619,8 +2635,8 @@
         return [
           {
             name: "Vinayak Sthapana",
-            dayTime: "Wed, 02 Dec 2026",
-            dressCode: "Traditional Ethnic",
+            dayTime: "02 Dec · 9:15 AM",
+            dressCode: "Traditional · Beige & Gold",
             headerBg: "linear-gradient(135deg, #EAD8B8 0%, #D6B77C 100%)",
             headerText: "#4A5D3F",
             swatches: ["#F3E8D2", "#C5A059"],
@@ -2628,35 +2644,35 @@
           },
           {
             name: "Bada Vinayak",
-            dayTime: "Thu, 03 Dec 2026",
-            dressCode: "Royal Festive",
-            headerBg: "linear-gradient(135deg, #697B5C 0%, #4A5D3F 100%)",
-            headerText: "#FFFDF8",
-            swatches: ["#8E9E82", "#4A5D3F"],
-            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9"/><path d="M16 7v18M7 16h18"/></svg>`
+            dayTime: "04 Dec · 9:15 AM",
+            dressCode: "Festive · Saffron & Gold",
+            headerBg: "linear-gradient(135deg, #F6CF7A 0%, #DF9D3B 100%)",
+            headerText: "#3D2B05",
+            swatches: ["#F59E0B", "#D97706"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.2 2.2M22.3 22.3l2.2 2.2M24.5 7.5l-2.2 2.2M9.7 22.3l-2.2 2.2"/></svg>`
           },
           {
             name: "Haldi Rasm",
-            dayTime: "Fri, 04 Dec 2026",
+            dayTime: "05 Dec · 10:15 AM",
             dressCode: "Pink Theme",
-            headerBg: "linear-gradient(135deg, #F497B6 0%, #D85A84 100%)",
-            headerText: "#FFFDF9",
-            swatches: ["#F9A8C4", "#DB2777"],
-            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27c-6-4-10-9-10-14a5.5 5.5 0 0 1 10-2.5A5.5 5.5 0 0 1 26 13c0 5-4 10-10 14z"/></svg>`
+            headerBg: "linear-gradient(135deg, #F4A7B9 0%, #D96B8A 100%)",
+            headerText: "#FFF8FA",
+            swatches: ["#F9A8D4", "#EC4899"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6 C21 12, 22 18, 16 25 C10 18, 11 12, 16 6 Z"/><path d="M9 14 C13 16, 15 20, 16 25"/><path d="M23 14 C19 16, 17 20, 16 25"/></svg>`
           },
           {
             name: "Mangal Kalash",
-            dayTime: "Sat, 05 Dec 2026",
-            dressCode: "Crimson & Gold",
-            headerBg: "linear-gradient(135deg, #8A1C2E 0%, #58101D 100%)",
-            headerText: "#F8E5A8",
-            swatches: ["#B91C1C", "#D4AF37"],
-            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h12l-2 4c3 3 3.5 10-2 13h-4c-5.5-3-5-10-2-13l-2-4z"/><circle cx="16" cy="7" r="2.5"/></svg>`
+            dayTime: "05 Dec · 1:15 PM",
+            dressCode: "Shades of Green & Gold",
+            headerBg: "linear-gradient(135deg, #697B5C 0%, #4A5D3F 100%)",
+            headerText: "#FFFDF8",
+            swatches: ["#86EFAC", "#4A5D3F"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13 H21 L19.5 16 C23 18, 23.5 24, 19.5 27 H12.5 C8.5 24, 9 18, 12.5 16 L11 13 Z"/><circle cx="16" cy="9.5" r="2.8"/></svg>`
           },
           {
             name: "Bindauli",
-            dayTime: "Sat, 05 Dec 2026",
-            dressCode: "Rajasthani Bandhej",
+            dayTime: "05 Dec · 7:15 PM",
+            dressCode: "Royal · Emerald & Gold",
             headerBg: "linear-gradient(135deg, #7B2869 0%, #B83B6E 100%)",
             headerText: "#FFF7FA",
             swatches: ["#7E22CE", "#EC4899"],
@@ -2664,24 +2680,14 @@
           },
           {
             name: "Panigrahan Sanskar",
-            dayTime: "Sun, 06 Dec 2026 · 8:15 AM",
-            dressCode: "Sacred Bridal & Groom",
-            headerBg: "linear-gradient(135deg, #C5A059 0%, #85641E 100%)",
-            headerText: "#FFFDF8",
-            swatches: ["#F7E3A8", "#85641E"],
-            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13L16 6l10 7"/><line x1="8" y1="13" x2="8" y2="26"/><line x1="24" y1="13" x2="24" y2="26"/><line x1="5" y1="26" x2="27" y2="26"/></svg>`
+            dayTime: `06 Dec · ${inviteData.pherasTime}`,
+            dressCode: "Festive · Red & Gold",
+            headerBg: "linear-gradient(135deg, #7A1324 0%, #4A0E1C 100%)",
+            headerText: "#F7E3A8",
+            swatches: ["#B91C1C", "#D4AF37"],
+            icon: `<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13L16 6l10 7"/><line x1="8" y1="13" x2="8" y2="26"/><line x1="24" y1="13" x2="24" y2="26"/><path d="M16 16c2 3 2 5 0 7-2-2-2-4 0-7z"/><line x1="5" y1="26" x2="27" y2="26"/></svg>`
           }
         ];
-      }
-
-      let toastTimer = null;
-      function showToastMessage(msg) {
-        const pill = document.getElementById("toast-pill");
-        if (!pill) return;
-        pill.textContent = msg;
-        pill.classList.remove("opacity-0");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => pill.classList.add("opacity-0"), 2400);
       }
 
       function parseTimeParts(timeStr) {
@@ -2772,9 +2778,9 @@
           const endStamp = formatGoogleCalendarTimestamp(endDt);
           const calTitle = encodeURIComponent(`${inviteData.groomName} & ${inviteData.brideName} — Shubh Vivah`);
           const calDetails = encodeURIComponent(
-            `Wedding celebration (Panigrahan Sanskar at ${inviteData.pherasTime}, Reception at ${inviteData.receptionTime}) of ${inviteData.groomName} & ${inviteData.brideName}.`
+            `Wedding celebration (Panigrahan Sanskar at ${inviteData.pherasTime}) of ${inviteData.groomName} & ${inviteData.brideName}.`
           );
-          const calLocation = encodeURIComponent(`${inviteData.venueName}, ${inviteData.venueAddress}`);
+          const calLocation = encodeURIComponent(inviteData.venueAddress);
           document.getElementById("google-calendar-btn").href =
             `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${startStamp}/${endStamp}&details=${calDetails}&location=${calLocation}`;
 
@@ -2782,7 +2788,7 @@
             const img = document.getElementById(`story-photo-${i}`);
             if (img) {
               img.src = src;
-              img.alt = inviteData.storyCaptions[i] || `Our Story ${i + 1}`;
+              img.alt = inviteData.storyCaptions[i] || `Our Story photo ${i + 1}`;
             }
           });
           inviteData.storyCaptions.forEach((cap, i) => {
@@ -2802,8 +2808,10 @@
             DEFAULT_DATA.mapsUrl
           );
 
-          document.getElementById("closing-families-el").textContent =
-            `With love, the ${inviteData.groomFamily} family`;
+          const famText = inviteData.groomFamily.toLowerCase() === inviteData.brideFamily.toLowerCase()
+            ? `With love, the ${inviteData.groomFamily} family`
+            : `With love, the ${inviteData.groomFamily} & ${inviteData.brideFamily} families`;
+          document.getElementById("closing-families-el").textContent = famText;
           document.getElementById("closing-hashtag-el").textContent =
             `#${inviteData.groomName.replace(/\s+/g, "")}Ki${inviteData.brideName.replace(/\s+/g, "")} · Shubh Vivah`;
 
@@ -2908,7 +2916,7 @@
       requestAnimationFrame(renderPetalsLoop);
 
       /* ============================================================
-         0 -> 1: PALACE DOORS, MORPHING SILK CURTAINS & HERO REVEAL
+         0 -> 1: DOORS, MORPHING SILK CURTAINS & HERO REVEAL
          ============================================================ */
       const entranceStage = document.getElementById("intro-stage");
       const crestSealBtn = document.getElementById("crest-seal-btn");
@@ -2962,7 +2970,6 @@
         const hemMidY = (edge0.yBot + 6 * p).toFixed(1);
 
         const basePath = `M ${mx(0)},0 L ${mx(edge1.xTop)},0 C ${c1x},${c1y} ${c2x},${c2y} ${mx(edge1.xTie)},${edge1.yTie.toFixed(1)} C ${c3x},${c3y} ${c4x},${c4y} ${mx(edge1.xBot)},${edge1.yBot.toFixed(1)} Q ${hemMidX},${hemMidY} ${mx(0)},${edge0.yBot.toFixed(1)} Z`;
-
         const innerEdgePath = `M ${mx(edge1.xTop)},0 C ${c1x},${c1y} ${c2x},${c2y} ${mx(edge1.xTie)},${edge1.yTie.toFixed(1)} C ${c3x},${c3y} ${c4x},${c4y} ${mx(edge1.xBot)},${edge1.yBot.toFixed(1)}`;
 
         const foldRatios = [0.11, 0.24, 0.37, 0.5, 0.63, 0.76, 0.89];
@@ -3116,8 +3123,7 @@
         isOpening = true;
         clearEntranceTimers();
         const currentRun = entranceRunId;
-
-        startBackgroundWeddingMusic();
+        startBackgroundWeddingMusic(false);
 
         document.body.classList.remove("cover-locked");
         entranceStage.classList.add("doors-opening", "stage-unlocked");
@@ -3399,7 +3405,6 @@
         }
       });
 
-      // 100% Edge-to-Edge Sage-Olive Glitter Heart Scratch Canvas
       const heartCanvas = document.getElementById("scratch-canvas");
       const heartStageEl = document.getElementById("heart-scratch-stage");
       const hCtx = heartCanvas.getContext("2d", { willReadFrequently: true });
@@ -3691,8 +3696,8 @@
           `DTSTART:${startStamp}`,
           `DTEND:${endStamp}`,
           `SUMMARY:${escapeIcsText(`${inviteData.groomName} & ${inviteData.brideName} — Shubh Vivah`)}`,
-          `LOCATION:${escapeIcsText(`${inviteData.venueName}, ${inviteData.venueAddress}`)}`,
-          `DESCRIPTION:${escapeIcsText(`Panigrahan Sanskar at ${inviteData.pherasTime} & Reception at ${inviteData.receptionTime}.`)}`,
+          `LOCATION:${escapeIcsText(inviteData.venueAddress)}`,
+          `DESCRIPTION:${escapeIcsText(`Wedding celebration (Panigrahan Sanskar at ${inviteData.pherasTime}).`)}`,
           "END:VEVENT",
           "END:VCALENDAR"
         ].join("\r\n");
@@ -3701,7 +3706,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "Shubh_Vivah_Suraj_Tina.ics";
+        a.download = "Shubh_Vivah_Save_The_Date.ics";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3710,7 +3715,7 @@
       });
 
       /* ============================================================
-         SECTION 2B: VIDEO-MATCHED PHOTO GALLERY & "+ ADD PHOTO"
+         SECTION 2B: PORTRAIT COUPLE PHOTO GALLERY CAROUSEL
          ============================================================ */
       const galleryTrack = document.getElementById("gallery-carousel");
       const galleryDots = document.getElementById("gallery-dots");
@@ -3799,9 +3804,11 @@
         if (!list.length || !lightboxModal) return;
         activeLightboxIndex = ((idx % list.length) + list.length) % list.length;
         const item = list[activeLightboxIndex];
-        lightboxImg.onerror = item.fallback ? () => { lightboxImg.onerror = null; lightboxImg.src = item.fallback; } : null;
+        lightboxImg.onerror = () => {
+          if (item.fallback) lightboxImg.src = item.fallback;
+        };
         lightboxImg.src = item.src;
-        lightboxImg.alt = item.caption || `Wedding photo ${activeLightboxIndex + 1}`;
+        lightboxImg.alt = item.caption || `Suraj & Tina photo ${activeLightboxIndex + 1}`;
         lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${list.length}`;
         lightboxModal.classList.add("is-open");
       }
@@ -3835,29 +3842,39 @@
           ? inviteData.galleryPhotos
           : DEFAULT_GALLERY_PHOTOS;
 
-        galleryTrack.innerHTML = photos.map((item, idx) => {
-          const fallbackAttr = item.fallback
-            ? `onerror="this.onerror=null; this.src='${escapeHtml(item.fallback)}';"`
-            : "";
-          return `
-            <article class="gallery-slide ${idx === 0 ? "is-centered" : ""}" data-gal-idx="${idx}">
-              <div class="gallery-card-frame" role="button" tabindex="0" aria-label="View photo ${idx + 1}">
-                <div class="gallery-card-inner">
-                  <img src="${escapeHtml(item.src)}" ${fallbackAttr} alt="${escapeHtml(item.caption || `Suraj & Tina ${idx + 1}`)}" class="w-full h-full object-cover object-top" />
-                </div>
-                ${photos.length > 1 ? `
-                  <button
-                    type="button"
-                    data-remove-gal="${idx}"
-                    class="gallery-remove-btn"
-                    aria-label="Remove photo ${idx + 1}"
-                    title="Remove photo"
-                  >✕</button>
-                ` : ""}
+        galleryTrack.innerHTML = photos.map((item, idx) => `
+          <article class="gallery-slide ${idx === 0 ? "is-centered" : ""}" data-gal-idx="${idx}">
+            <div class="gallery-card-frame" role="button" tabindex="0" aria-label="View photo ${idx + 1}">
+              <div class="gallery-card-inner">
+                <img
+                  src="${escapeHtml(item.src)}"
+                  data-fallback="${escapeHtml(item.fallback || "")}"
+                  alt="${escapeHtml(item.caption || `Suraj & Tina ${idx + 1}`)}"
+                  class="w-full h-full object-cover object-top"
+                />
               </div>
-            </article>
-          `;
-        }).join("");
+              ${photos.length > 1 ? `
+                <button
+                  type="button"
+                  data-remove-gal="${idx}"
+                  class="gallery-remove-btn"
+                  aria-label="Remove photo ${idx + 1}"
+                  title="Remove photo"
+                >✕</button>
+              ` : ""}
+            </div>
+          </article>
+        `).join("");
+
+        galleryTrack.querySelectorAll("img[data-fallback]").forEach((imgEl) => {
+          const fb = imgEl.getAttribute("data-fallback");
+          if (fb) {
+            imgEl.addEventListener("error", function onImgErr() {
+              imgEl.removeEventListener("error", onImgErr);
+              imgEl.src = fb;
+            });
+          }
+        });
 
         galleryDots.innerHTML = photos.map((_, idx) => `
           <button type="button" data-gal-dot="${idx}" aria-label="Go to photo ${idx + 1}" class="min-w-[24px] min-h-[28px] flex items-center justify-center">
@@ -3944,20 +3961,20 @@
             showToastMessage("Could not load selected image");
             return;
           }
-          // Replace placeholder defaults if user hasn't uploaded custom photos yet
           const hasOnlyDefaults = inviteData.galleryPhotos.every((p) => Boolean(p.fallback));
+          let newStartIdx = inviteData.galleryPhotos.length;
           if (hasOnlyDefaults && uploadedItems.length >= 3) {
             inviteData.galleryPhotos = uploadedItems;
+            newStartIdx = 0;
           } else {
             inviteData.galleryPhotos.push(...uploadedItems);
           }
-          const newStartIdx = hasOnlyDefaults && uploadedItems.length >= 3 ? 0 : Math.max(0, inviteData.galleryPhotos.length - uploadedItems.length);
           const savedOk = persistInviteDataSafely();
           renderGalleryCarousel(newStartIdx);
           showToastMessage(
             savedOk
-              ? `${uploadedItems.length} photo(s) added to gallery!`
-              : "Added for session (use ✏️ → Download index.html to save)"
+              ? `${uploadedItems.length} photo(s) added! Click ✏️ → Download index.html to save permanently`
+              : "Added for session — click ✏️ → Download index.html to save"
           );
         });
       }
@@ -4173,9 +4190,9 @@
 
         const waText = isAttending
           ? `Namaste! This is ${guestName}. I joyfully accept the wedding invitation of ${inviteData.groomName} & ${inviteData.brideName} and will be attending with ${guestCount} guest(s). Warmest wishes to the ${inviteData.groomFamily} family!`
-          : `Namaste! This is ${guestName}. Sadly I will not be able to attend the wedding of ${inviteData.groomName} & ${inviteData.brideName} in person, but sending my heartfelt blessings to the ${inviteData.groomFamily} family!`;
+          : `Namaste! This is ${guestName}. Sadly I will not be able to attend the wedding of ${inviteData.groomName} & ${inviteData.brideName} in person, but sending my heartfelt blessings to both families!`;
 
-        const cleanPhone = String(inviteData.whatsappPhone || "").replace(/\D/g, "");
+        const cleanPhone = String(inviteData.whatsappPhone || "919413666296").replace(/\D/g, "");
         const waBase = cleanPhone ? `https://wa.me/${cleanPhone}` : "https://wa.me/";
         document.getElementById("whatsapp-reply-link").href = `${waBase}?text=${encodeURIComponent(waText)}`;
         document.getElementById("rsvp-success-msg").textContent = isAttending
@@ -4193,14 +4210,15 @@
       });
 
       /* ============================================================
-         SOFT BACKGROUND WEDDING SONG (song.mp3 ONLY · MOBILE READY)
+         SOFT BACKGROUND WEDDING SONG (song.mp3 · AUTOPLAY + FIRST TOUCH)
          ============================================================ */
       const bgWeddingAudio = document.getElementById("bg-wedding-audio");
       const sitarMusicBtn = document.getElementById("sitar-music-btn");
       let musicActive = false;
+      let userManuallyPaused = false;
 
       if (bgWeddingAudio) {
-        bgWeddingAudio.volume = 0.22;
+        bgWeddingAudio.volume = 0.35;
       }
 
       function setMusicButtonPlaying(playing) {
@@ -4210,11 +4228,41 @@
         }
       }
 
-      function startBackgroundWeddingMusic() {
-        if (!bgWeddingAudio) return;
-        bgWeddingAudio.volume = 0.22;
+      function removeAutoplayUnlockListeners() {
+        ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+          document.removeEventListener(evt, unlockAudioOnFirstGesture, true);
+        });
+      }
+
+      function unlockAudioOnFirstGesture(e) {
+        if (userManuallyPaused || !bgWeddingAudio) return;
+        if (e && sitarMusicBtn && sitarMusicBtn.contains(e.target)) return;
         if (!bgWeddingAudio.paused) {
           setMusicButtonPlaying(true);
+          removeAutoplayUnlockListeners();
+          return;
+        }
+        bgWeddingAudio.volume = 0.35;
+        const p = bgWeddingAudio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            setMusicButtonPlaying(true);
+            removeAutoplayUnlockListeners();
+          }).catch(() => {});
+        }
+      }
+
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+        document.addEventListener(evt, unlockAudioOnFirstGesture, { capture: true, passive: true });
+      });
+
+      function startBackgroundWeddingMusic(showHintOnBlock = false) {
+        if (!bgWeddingAudio) return;
+        userManuallyPaused = false;
+        bgWeddingAudio.volume = 0.35;
+        if (!bgWeddingAudio.paused) {
+          setMusicButtonPlaying(true);
+          removeAutoplayUnlockListeners();
           return;
         }
         try {
@@ -4223,13 +4271,17 @@
             playPromise
               .then(() => {
                 setMusicButtonPlaying(true);
+                removeAutoplayUnlockListeners();
               })
               .catch(() => {
                 setMusicButtonPlaying(false);
-                showToastMessage("Tap the music button at bottom-right to play song.mp3");
+                if (showHintOnBlock) {
+                  showToastMessage("Tap the music button at bottom-right to play song.mp3");
+                }
               });
           } else {
             setMusicButtonPlaying(true);
+            removeAutoplayUnlockListeners();
           }
         } catch (err) {
           setMusicButtonPlaying(false);
@@ -4240,17 +4292,20 @@
         if (e) e.stopPropagation();
         if (!bgWeddingAudio) return;
         if (!bgWeddingAudio.paused) {
+          userManuallyPaused = true;
           bgWeddingAudio.pause();
           setMusicButtonPlaying(false);
         } else {
-          startBackgroundWeddingMusic();
+          startBackgroundWeddingMusic(true);
         }
       }
 
       if (bgWeddingAudio) {
         bgWeddingAudio.addEventListener("error", () => {
           setMusicButtonPlaying(false);
-          showToastMessage("song.mp3 not found — upload song.mp3 beside index.html");
+          if (isAdminEditMode) {
+            showToastMessage("Upload song.mp3 beside index.html on GitHub");
+          }
         });
       }
 
@@ -4459,7 +4514,7 @@
           });
           cloneHead.querySelectorAll("#embedded-invite-config").forEach((s) => s.remove());
         }
-        // 2. Restore initial locked cover & clean UI state on clone (live guest mode by default)
+
         const cloneBody = clone.querySelector("body");
         if (cloneBody) {
           cloneBody.className = "cover-locked";
@@ -4688,6 +4743,7 @@
           paintGlitterHeartFoil();
           updateStory3DCarousel();
           update3DScrollFlight();
+          startBackgroundWeddingMusic(false);
         } catch (err) {}
       }
 
