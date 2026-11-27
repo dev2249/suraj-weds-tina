@@ -2102,7 +2102,7 @@
           <div class="grid grid-cols-2 gap-3 mt-5">
             <a
               id="get-directions-btn"
-              href="https://maps.google.com/?q=Sukhwal+Bhawan,+Sanjay+Colony,+Bhilwara,+Rajasthan+311001"
+              href="https://maps.app.goo.gl/3ku3ZG1ys5q9gQ5w8"
               target="_blank"
               rel="noopener noreferrer"
               class="min-h-[48px] px-3 rounded-xl bg-[#4A5D3F] hover:bg-[#566B4A] active:scale-95 text-[#FAF6EE] border border-[#C5A059] font-caps text-[10px] font-medium flex items-center justify-center gap-1.5 shadow transition"
@@ -2573,7 +2573,7 @@
         pherasTime: "8:15 AM",
         venueName: "Sukhwal Bhawan",
         venueAddress: "Sukhwal Bhawan, Sanjay Colony, Bhilwara, Rajasthan 311001",
-        mapsUrl: "https://maps.google.com/?q=Sukhwal+Bhawan,+Sanjay+Colony,+Bhilwara,+Rajasthan+311001",
+        mapsUrl: "https://maps.app.goo.gl/3ku3ZG1ys5q9gQ5w8",
         receptionTime: "5:00 PM onwards",
         receptionDress: "Festive & Traditional",
         whatsappPhone: "919413666296",
@@ -4299,6 +4299,37 @@
           startBackgroundWeddingMusic(true);
         }
       }
+
+      // Pause background song immediately when user switches tab, minimizes browser, or goes to home screen
+      function pauseAudioWhenPageHidden() {
+        if (!bgWeddingAudio) return;
+        if (!bgWeddingAudio.paused) {
+          bgWeddingAudio.pause();
+          setMusicButtonPlaying(false);
+        }
+      }
+
+      function resumeAudioWhenPageVisible() {
+        if (!bgWeddingAudio || userManuallyPaused) return;
+        if (document.visibilityState === "visible" && isOpening === false && !document.body.classList.contains("cover-locked")) {
+          const p = bgWeddingAudio.play();
+          if (p !== undefined) {
+            p.then(() => setMusicButtonPlaying(true)).catch(() => {});
+          }
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          pauseAudioWhenPageHidden();
+        } else {
+          resumeAudioWhenPageVisible();
+        }
+      });
+
+      window.addEventListener("pagehide", pauseAudioWhenPageHidden);
+      window.addEventListener("blur", pauseAudioWhenPageHidden);
+      window.addEventListener("focus", resumeAudioWhenPageVisible);
 
       if (bgWeddingAudio) {
         bgWeddingAudio.addEventListener("error", () => {
